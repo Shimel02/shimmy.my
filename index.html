@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shimmy · Roblox Developer</title>
+<meta name="description" content="Roblox scripting, game UI, maps, bug fixes, testing and support. Every job quoted up front; you see the finished work before you pay.">
+<meta property="og:title" content="Shimmy · Roblox Developer">
+<meta property="og:description" content="Roblox scripting, game UI, maps, bug fixes, testing and support.">
+<meta property="og:url" content="https://shimmy.my/">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0b0d'/%3E%3Cpath d='M9 11l6 5-6 5' fill='none' stroke='%23c8ff4d' stroke-width='3' stroke-linecap='square'/%3E%3Cpath d='M17 22h7' stroke='%23c8ff4d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --panel:#101216; --panel2:#14171c; --line:#1f242b; --line2:#2a3038;
+  --ink:#e9ecef; --muted:#8a929c; --dim:#5b636d;
+  --acc:#c8ff4d; --acc-ink:#0a0b0d; --amber:#ffb547; --red:#ff5d5d;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --head:"Space Grotesk",Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--acc);color:var(--acc-ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,11,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.logo{font:700 16px var(--mono);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.logo span{color:var(--acc)}
+.logo em{font-style:normal;color:var(--dim)}
+.readout{display:flex;gap:18px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.readout b{font-weight:700;color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:7px;vertical-align:1px}
+.dot.on{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.dot.open{background:var(--acc)} .dot.busy{background:var(--amber)} .dot.closed{background:var(--red)}
+@media(max-width:560px){.readout .hide-xs{display:none}.readout{gap:12px}}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);margin:0 -16px;padding:0 16px}
+@media(min-width:720px){.tabs{margin:0 -32px;padding:0 32px}}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font:500 13px var(--mono);color:var(--muted);padding:12px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a i{font-style:normal;color:var(--dim);margin-right:6px}
+.tabs a:hover{color:var(--ink)}
+.tabs a.active{color:var(--ink);border-bottom-color:var(--acc)}
+.tabs a.active i{color:var(--acc)}
+
+/* ---------- pages ---------- */
+section.page{display:none}
+section.page.show{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.label{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--acc)}
+.label::before{content:"// "}
+.blk{padding:72px 0;border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}
+h2.sec{font-size:clamp(30px,4.5vw,48px);margin:14px 0 14px}
+p.lead{font-size:clamp(16px,1.8vw,18px);color:var(--muted);max-width:40em;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;font:600 14px var(--mono);text-decoration:none;border:1px solid var(--line2);background:transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.acc:hover{background:#d8ff7a}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* hero */
+.hero{position:relative;padding:88px 0 72px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 70% at 30% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 30% 40%,#000 20%,transparent 75%);opacity:.55;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:end}
+@media(min-width:960px){.hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,7.4vw,88px);font-weight:700;letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1 .a{color:var(--acc)}
+.hero p.lead{margin-bottom:32px}
+.term{background:var(--panel);border:1px solid var(--line2);font:13px/1.9 var(--mono)}
+.term-h{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line2);color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.term-h i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.term-h span{margin-left:auto}
+.term-b{padding:14px 16px 16px}
+.term-b .p{color:var(--dim)}
+.term-b .p::before{content:"$ ";color:var(--acc)}
+.kv{display:flex;gap:8px}
+.kv .k{color:var(--muted);flex:none}
+.kv .fill{flex:1;overflow:hidden;color:var(--line2);white-space:nowrap}
+.kv .fill::before{content:"................................................................................"}
+.kv .v{flex:none;font-weight:700}
+.v.on,.v.open{color:var(--acc)} .v.off{color:var(--muted)} .v.busy{color:var(--amber)} .v.closed{color:var(--red)}
+.term-note{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);color:var(--ink)}
+.term-note::before{content:"> ";color:var(--acc)}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* capability index */
+.index{margin-top:40px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+@media(min-width:820px){.row{grid-template-columns:64px minmax(0,1fr) minmax(0,1.3fr) 28px;gap:24px}}
+.row .n{font:500 13px var(--mono);color:var(--dim)}
+.row h3{font-size:clamp(22px,2.6vw,30px)}
+.row p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.row .tags{display:none;flex-wrap:wrap;gap:6px}
+@media(min-width:820px){.row .tags{display:flex}.row p{display:none}}
+.tag{font:12px var(--mono);color:var(--muted);border:1px solid var(--line2);padding:3px 8px}
+.row .arr{font:18px var(--mono);color:var(--dim);transition:transform .2s,color .2s}
+.row:hover{background:linear-gradient(90deg,var(--panel),transparent)}
+.row:hover .n,.row:hover .arr{color:var(--acc)}
+.row:hover .arr{transform:translateX(4px)}
+
+/* pipeline / steps */
+.grid4{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:40px}
+@media(min-width:640px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cell{padding:24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cell .n{font:500 12px var(--mono);color:var(--acc)}
+.cell h3{font-size:20px;margin:10px 0 6px}
+.cell p{margin:0;color:var(--muted);font-size:15px}
+.cell code{font:13px var(--mono);color:var(--ink);background:var(--panel2);padding:1px 6px}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1fr);counter-reset:s}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.steps li{counter-increment:s;padding:22px 20px 22px 0;border-top:1px solid var(--line2);position:relative}
+@media(min-width:900px){.steps li{padding:24px 20px 0 0}}
+.steps li::before{content:"0" counter(s);font:500 12px var(--mono);color:var(--dim);display:block;margin-bottom:10px}
+.steps li::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--line2)}
+.steps li.key::before{color:var(--acc)}
+.steps li.key::after{background:var(--acc)}
+.steps li.key{border-top-color:var(--acc)}
+.steps b{display:block;font:600 19px var(--head);margin-bottom:4px}
+.steps span{color:var(--muted);font-size:15px}
+
+/* service pages */
+.svc-head{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+.svc-head h1{font-size:clamp(38px,6vw,68px);font-weight:700;letter-spacing:-.03em;margin:16px 0 18px;max-width:14em}
+.spec{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.spec{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.spec > div{padding:32px 0;border-top:1px solid var(--line)}
+.spec > div:first-child{border-top:0}
+@media(min-width:900px){.spec > div{padding:36px 28px 40px;border-top:0;border-left:1px solid var(--line)}.spec > div:first-child{padding-left:0;border-left:0}}
+.spec h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:16px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.list li{padding-left:22px;position:relative}
+.list li::before{content:"+";position:absolute;left:0;font:700 14px/1.65 var(--mono);color:var(--acc)}
+.list.no li{color:var(--muted)}
+.list.no li::before{content:"−";color:var(--dim)}
+.quote{border:1px solid var(--line2);padding:14px 16px;background:var(--panel)}
+.quote b{display:block;font:700 15px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.quote span{color:var(--muted);font-size:14px}
+
+/* faq */
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"[+]";font:500 13px var(--mono);color:var(--dim);flex:none;padding-top:2px}
+.faq details[open] summary::after{content:"[−]";color:var(--acc)}
+.faq summary:hover{color:var(--acc)}
+.faq details p{margin:0 0 20px;color:var(--muted);max-width:46em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:40px 0 72px}
+.cta p{margin:0;font:600 clamp(20px,2.4vw,26px) var(--head)}
+
+/* ask */
+.ask{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;padding:56px 0 80px}
+@media(min-width:960px){.ask{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line2);padding:24px}
+@media(min-width:720px){.panel{padding:32px}}
+.subh{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+form.qf{display:grid;gap:18px;margin-top:20px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:600px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{display:grid;gap:8px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+label small{font-size:11px;color:var(--dim);text-transform:none;letter-spacing:0}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:0;padding:12px 14px;font:15px Inter,sans-serif;color:var(--ink);outline:none;text-transform:none;letter-spacing:0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:var(--panel)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{min-height:140px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fmsg{min-height:22px;font:500 13px var(--mono)}
+.fmsg.ok{color:var(--acc)} .fmsg.err{color:var(--red)}
+.alt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line2)}
+.handle{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);padding:9px 12px;border:1px solid var(--line2);background:transparent;cursor:pointer;text-decoration:none;color:var(--ink)}
+.handle:hover{border-color:var(--acc)}
+.handle span{color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font:12px var(--mono);color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#home"><span>&gt;</span> shimmy<em>.my</em></a>
+      <div class="readout" aria-live="polite">
+        <span><span class="dot" id="dotOnline"></span><b id="txtOnline">offline</b></span>
+        <span><span class="dot" id="dotCom"></span><span class="hide-xs">comms </span><b id="txtCom">…</b></span>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="#home" data-tab="home"><i>00</i>home</a>
+      <a href="#scripting" data-tab="scripting"><i>01</i>scripting</a>
+      <a href="#ui" data-tab="ui"><i>02</i>ui</a>
+      <a href="#maps" data-tab="maps"><i>03</i>maps</a>
+      <a href="#bugfix" data-tab="bugfix"><i>04</i>bug-fixes</a>
+      <a href="#testing" data-tab="testing"><i>05</i>testing</a>
+      <a href="#support" data-tab="support"><i>06</i>support</a>
+      <a href="#ask" data-tab="ask"><i>07</i>ask</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="label">Roblox developer</span>
+        <h1>Roblox systems,<br><span class="a">built properly.</span></h1>
+        <p class="lead">I'm Shimmy. I write gameplay systems, game UI and maps, and I fix and test existing games. Everything runs server-side, gets tested in Studio, and you see it working before you pay.</p>
+        <div class="btns">
+          <a class="btn acc" href="#ask">Start a project →</a>
+          <a class="btn" href="#scripting">What I do</a>
+        </div>
+      </div>
+      <div class="term" aria-live="polite">
+        <div class="term-h"><i></i><i></i><i></i><span>status</span></div>
+        <div class="term-b">
+          <div class="p">shimmy --status</div>
+          <div class="kv"><span class="k">online</span><span class="fill"></span><span class="v off" id="sOnline">no</span></div>
+          <div class="kv"><span class="k">commissions</span><span class="fill"></span><span class="v" id="sCom">…</span></div>
+          <div class="kv"><span class="k">replies</span><span class="fill"></span><span class="v" id="sReply">when back</span></div>
+          <div class="kv"><span class="k">updated</span><span class="fill"></span><span class="v" id="sUpdated" style="font-weight:400;color:var(--muted)">—</span></div>
+          <div class="term-note" id="sNote" hidden></div>
+          <div style="margin-top:6px"><span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="blk">
+      <span class="label">Services</span>
+      <h2 class="sec">What I can do for your game</h2>
+      <p class="lead">Each one has its own page: what's included, what you get and common questions.</p>
+      <div class="index">
+        <a class="row" href="#scripting"><span class="n">01</span><div><h3>Scripting &amp; systems</h3><p>Currencies, shops, saving, game passes, quests, survival stats.</p></div><div class="tags"><span class="tag">economy</span><span class="tag">shops</span><span class="tag">profilestore</span><span class="tag">game passes</span><span class="tag">quests</span></div><span class="arr">→</span></a>
+        <a class="row" href="#ui"><span class="n">02</span><div><h3>Game UI</h3><p>Shops, HUDs and menus that work on PC, phone and console.</p></div><div class="tags"><span class="tag">shops</span><span class="tag">hud</span><span class="tag">menus</span><span class="tag">mobile</span><span class="tag">console</span></div><span class="arr">→</span></a>
+        <a class="row" href="#maps"><span class="n">03</span><div><h3>Maps &amp; builds</h3><p>Stylised lobbies and simulator zones, built for performance.</p></div><div class="tags"><span class="tag">lobbies</span><span class="tag">simulator zones</span><span class="tag">stylised</span><span class="tag">low part count</span></div><span class="arr">→</span></a>
+        <a class="row" href="#bugfix"><span class="n">04</span><div><h3>Bug fixes &amp; code review</h3><p>Broken scripts, remotes, saving, plus exploit checks.</p></div><div class="tags"><span class="tag">errors</span><span class="tag">remotes</span><span class="tag">saving</span><span class="tag">exploit audit</span></div><span class="arr">→</span></a>
+        <a class="row" href="#testing"><span class="n">05</span><div><h3>Testing</h3><p>Play-testing and a clear bug report before your players find them.</p></div><div class="tags"><span class="tag">play-testing</span><span class="tag">device sizes</span><span class="tag">unit tests</span><span class="tag">bug report</span></div><span class="arr">→</span></a>
+        <a class="row" href="#support"><span class="n">06</span><div><h3>Support</h3><p>Help after delivery: setup, problems, changes, new features.</p></div><div class="tags"><span class="tag">setup help</span><span class="tag">changes</span><span class="tag">long-term</span></div><span class="arr">→</span></a>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="label">How I build</span>
+      <h2 class="sec">Every project, same pipeline</h2>
+      <p class="lead">The checks every project goes through before delivery.</p>
+      <div class="grid4">
+        <div class="cell"><span class="n">A</span><h3>Formatted &amp; linted</h3><p>Code is formatted with <code>StyLua</code> and linted with <code>Selene</code>.</p></div>
+        <div class="cell"><span class="n">B</span><h3>Strictly typed</h3><p>Luau in strict mode, checked with <code>luau-lsp</code>, so type errors are caught early.</p></div>
+        <div class="cell"><span class="n">C</span><h3>Unit-tested</h3><p>Game logic in ModuleScripts gets automated tests.</p></div>
+        <div class="cell"><span class="n">D</span><h3>Play-tested</h3><p>Every feature is tested in Studio. Bugs get fixed, then tested again.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="label">Process</span>
+      <h2 class="sec">You see it before you pay</h2>
+      <ol class="steps">
+        <li><b>Brief</b><span>Tell me what you need, plus references, a deadline and a budget.</span></li>
+        <li><b>Quote</b><span>We agree on scope, a fixed price and deliverables in writing.</span></li>
+        <li><b>Build</b><span>Tested in Studio as I go.</span></li>
+        <li class="key"><b>Preview</b><span>You see the finished result first: a video, screenshots or a test place.</span></li>
+        <li><b>Pay &amp; deliver</b><span>Once payment is confirmed, you get the files.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCRIPTING ================= -->
+<section class="page" id="p-scripting">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="label">01 · Scripting &amp; systems</span>
+      <h1>The code that makes your game run.</h1>
+      <p class="lead">Server-authoritative Luau: the server owns every coin, item and stat, so exploiters can't just give themselves money.</p>
+    </div>
+    <div class="spec">
+      <div><h3>Includes</h3><ul class="list">
+        <li>Currencies, shops, upgrades, rebirth, quests, daily rewards</li>
+        <li>Player data saving with ProfileStore</li>
+        <li>Game passes, developer products and purchase handling</li>
+        <li>Survival stats, tools, timed events, leaderboards</li>
+        <li>Rate-limited remotes and server-side checks</li>
+      </ul></div>
+      <div><h3>You get</h3><ul class="list">
+        <li>Model file or source code, ready to drop in</li>
+        <li>Setup notes</li>
+        <li>A config file for tuning numbers</li>
+        <li>A clip of it working</li>
+      </ul></div>
+      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Tell me what you need, from one feature to a full system, and I'll give you a fixed price before I start.</span></div></div>
+    </div>
+    <div class="faq">
+      <details><summary>Will saving work in my game?</summary><p>Yes, using ProfileStore. Real saving only runs in a published game with API access turned on, so the final saving test happens in your game. I'll give you a short checklist for it.</p></details>
+      <details><summary>Can you add to my existing scripts?</summary><p>Yes. Send me the place file or scripts and I'll build on what you have, keeping your structure.</p></details>
+      <details><summary>Can you set up game passes and developer products?</summary><p>Yes. You create the passes or products on Roblox and send me the IDs, and I write and test the purchase code.</p></details>
+      <details><summary>Do you make combat systems?</summary><p>Simple combat (tools, damage, hit checks), yes. For advanced fighting-game combat, ask me first with details.</p></details>
+    </div>
+    <div class="cta"><p>Need a system built?</p><a class="btn acc" href="#ask" data-topic="Scripting / systems">Ask about scripting →</a></div>
+  </div>
+</section>
+
+<!-- ================= UI ================= -->
+<section class="page" id="p-ui">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="label">02 · Game UI</span>
+      <h1>Menus and HUDs that work on every screen.</h1>
+      <p class="lead">Clean, readable game UI, built and wired to your systems, with layouts checked for PC and phone.</p>
+    </div>
+    <div class="spec">
+      <div><h3>Includes</h3><ul class="list">
+        <li>Shops, inventories, HUD bars, menus, settings</li>
+        <li>Notifications, toasts and popups</li>
+        <li>Layouts for PC, phone and console</li>
+        <li>Connected to your game's data, not just a mock-up</li>
+      </ul></div>
+      <div><h3>Not included</h3><ul class="list no">
+        <li>Hand-drawn icons or illustrated art. Send me yours, or I'll use clean shapes</li>
+      </ul></div>
+      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Tell me which screens you need, from one menu to a full UI set, and I'll give you a fixed price before I start.</span></div></div>
+    </div>
+    <div class="faq">
+      <details><summary>Can you match my game's style?</summary><p>Send me screenshots or references and I'll match the colours, fonts and shapes. Bring your own icons for a custom look.</p></details>
+      <details><summary>Does it work on mobile?</summary><p>Yes, I lay out every screen for phone as well as PC. Final tap-testing on a real phone is done by you or your testers.</p></details>
+      <details><summary>Can you make just the UI, without scripts?</summary><p>Yes. I can deliver the ScreenGui on its own, or wired to your systems.</p></details>
+    </div>
+    <div class="cta"><p>Need UI for your game?</p><a class="btn acc" href="#ask" data-topic="UI">Ask about UI →</a></div>
+  </div>
+</section>
+
+<!-- ================= MAPS ================= -->
+<section class="page" id="p-maps">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="label">03 · Maps &amp; builds</span>
+      <h1>Stylised lobbies and simulator zones.</h1>
+      <p class="lead">Colourful, part-built environments made for gameplay, with spawn, shops and activity areas built into the layout.</p>
+    </div>
+    <div class="spec">
+      <div><h3>Includes</h3><ul class="list">
+        <li>Lobbies, spawn areas, simulator zones, small maps</li>
+        <li>Built from parts and simple meshes, everything anchored</li>
+        <li>Lighting and sky set up</li>
+        <li>A part-count report with every build</li>
+      </ul></div>
+      <div><h3>Not included</h3><ul class="list no">
+        <li>Realistic or highly detailed maps</li>
+        <li>Large open worlds</li>
+      </ul></div>
+      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Send me references and the size you need, and I'll give you a fixed price.</span></div></div>
+    </div>
+    <div class="faq">
+      <details><summary>What styles can you build?</summary><p>Stylised, cartoony and low-poly: simulator, obby and lobby styles. Not realistic builds.</p></details>
+      <details><summary>Will it lag on mobile?</summary><p>I build from anchored parts and keep the part count down, and you get a part-count report with every build.</p></details>
+      <details><summary>How do I see it before paying?</summary><p>You get a video fly-through and screenshots. If you need to walk around it, I can set up a private test place.</p></details>
+    </div>
+    <div class="cta"><p>Need a map?</p><a class="btn acc" href="#ask" data-topic="Maps &amp; builds">Ask about a map →</a></div>
+  </div>
+</section>
+
+<!-- ================= BUG FIX ================= -->
+<section class="page" id="p-bugfix">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="label">04 · Bug fixes &amp; code review</span>
+      <h1>Something broken? I'll find out why.</h1>
+      <p class="lead">I reproduce the bug in a play-test, find the real cause, fix it, then test again so it stays fixed.</p>
+    </div>
+    <div class="spec">
+      <div><h3>Includes</h3><ul class="list">
+        <li>Errors in the output, nil errors, broken scripts</li>
+        <li>RemoteEvents not firing or firing wrong</li>
+        <li>Data not saving, UI not updating</li>
+        <li>Code review: exploitable remotes, memory leaks, bad patterns</li>
+      </ul></div>
+      <div><h3>You get</h3><ul class="list">
+        <li>The fixed files</li>
+        <li>A short note on what was wrong and what changed</li>
+        <li>For reviews: a list of issues, most serious first</li>
+      </ul></div>
+      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Send me the problem and I'll give you a price before I start.</span></div></div>
+    </div>
+    <div class="faq">
+      <details><summary>What should I send you?</summary><p>The place file (or the scripts), what's going wrong, the steps to make it happen, and any error messages from the output.</p></details>
+      <details><summary>Do you need my Roblox password or Team Create?</summary><p>No, never. A place file or the scripts is all I need.</p></details>
+      <details><summary>What if the bug only happens in my published game?</summary><p>Some things (real DataStores, purchases) only run in a published game. I'll fix what I can see and give you exact steps to test the rest.</p></details>
+    </div>
+    <div class="cta"><p>Got a bug?</p><a class="btn acc" href="#ask" data-topic="Bug fix / code review">Ask about a bug →</a></div>
+  </div>
+</section>
+
+<!-- ================= TESTING ================= -->
+<section class="page" id="p-testing">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="label">05 · Testing</span>
+      <h1>Find the bugs before your players do.</h1>
+      <p class="lead">I play through your game in Studio, try to break it, and give you a clear report of everything that goes wrong.</p>
+    </div>
+    <div class="spec">
+      <div><h3>Includes</h3><ul class="list">
+        <li>Play-testing every feature, including the edge cases players will find</li>
+        <li>UI checks across phone, tablet and PC screen sizes</li>
+        <li>Automated tests for your game logic (ModuleScripts)</li>
+        <li>Checks on purchases, saving and remotes</li>
+      </ul></div>
+      <div><h3>You get</h3><ul class="list">
+        <li>A bug report, most serious first</li>
+        <li>Steps to reproduce each bug</li>
+        <li>Screenshots or clips where they help</li>
+      </ul>
+      <h3 style="margin-top:28px">Not included</h3><ul class="list no">
+        <li>Fixing the bugs (see Bug Fixes)</li>
+        <li>Tests with large numbers of players</li>
+      </ul></div>
+      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Depends on how big your game is and what you want tested.</span></div></div>
+    </div>
+    <div class="faq">
+      <details><summary>What do you need from me?</summary><p>A copy of the place file, and a list of the features you want tested or anything you've seen go wrong.</p></details>
+      <details><summary>Will you fix what you find?</summary><p>Testing gives you the report. If you want me to fix the bugs too, I'll quote that separately.</p></details>
+      <details><summary>Do you test on real phones?</summary><p>Screen layouts are checked in Studio's device emulator. Ask me first if you need tests on a real phone or console.</p></details>
+    </div>
+    <div class="cta"><p>Want your game tested?</p><a class="btn acc" href="#ask" data-topic="Testing">Ask about testing →</a></div>
+  </div>
+</section>
+
+<!-- ================= SUPPORT ================= -->
+<section class="page" id="p-support">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="label">06 · Support</span>
+      <h1>Help after delivery.</h1>
+      <p class="lead">Already working with me, or got something from me before? This is where to get help with it.</p>
+    </div>
+    <div class="spec">
+      <div><h3>Includes</h3><ul class="list">
+        <li>Help putting what I delivered into your game</li>
+        <li>Problems with work I delivered</li>
+        <li>Small changes and tweaks later on</li>
+        <li>New features as your game grows</li>
+      </ul></div>
+      <div><h3>How to get help</h3><ul class="list">
+        <li>Send a message on the Ask tab with the topic "Support"</li>
+        <li>Say which project it's about and what's happening</li>
+        <li>Add screenshots or error messages from the output</li>
+      </ul></div>
+      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>You'll know the price before I start anything.</span></div></div>
+    </div>
+    <div class="faq">
+      <details><summary>I can't get it working in my game. What now?</summary><p>Send me what you tried and any error messages, and I'll walk you through the setup.</p></details>
+      <details><summary>Can you keep working on my game long-term?</summary><p>Yes, as a series of paid jobs. Each one gets its own scope and price before I start.</p></details>
+      <details><summary>How fast do you reply?</summary><p>Check the status at the top of the page. When I'm offline, I'll reply when I'm back.</p></details>
+    </div>
+    <div class="cta"><p>Need help with something I made?</p><a class="btn acc" href="#ask" data-topic="Support">Get support →</a></div>
+  </div>
+</section>
+
+<!-- ================= ASK ================= -->
+<section class="page" id="p-ask">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="label">07 · Ask</span>
+      <h1>Questions, quotes, anything.</h1>
+      <p class="lead">Check the common questions first. If yours isn't there, send it and I'll reply on Discord.</p>
+    </div>
+    <div class="ask">
+      <div>
+        <span class="subh">Common questions</span>
+        <div class="faq">
+          <details><summary>How do I pay?</summary><p>PayPal (USD) or Robux through a group payout. You pay after you've seen the finished work.</p></details>
+          <details><summary>Do I have to pay up front?</summary><p>No. You see a video, screenshots or a test place first. Once your payment is confirmed, I send the files.</p></details>
+          <details><summary>How much does it cost?</summary><p>Every job is quoted. Tell me what you need and you'll get a fixed price before I start.</p></details>
+          <details><summary>How long does it take?</summary><p>Most jobs are delivered within a week. You'll get a date before I start.</p></details>
+          <details><summary>Can I ask for changes?</summary><p>Yes. Changes within the agreed scope are included before you pay. New things outside it are quoted separately.</p></details>
+          <details><summary>Do you work for revenue share?</summary><p>No, paid work only.</p></details>
+          <details><summary>What do I get at the end?</summary><p>Whatever we agree: a model file, the source scripts, or a place file, plus setup notes.</p></details>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="label">Send a message</span>
+        <form class="qf" id="qf" novalidate>
+          <div class="row2">
+            <label>Discord username <small>so I can reply</small><input name="discord" required maxlength="40" autocomplete="off"></label>
+            <label>Topic
+              <select name="topic" id="topic">
+                <option>General question</option>
+                <option>Scripting / systems</option>
+                <option>UI</option>
+                <option>Maps &amp; builds</option>
+                <option>Bug fix / code review</option>
+                <option>Testing</option>
+                <option>Support</option>
+              </select>
+            </label>
+          </div>
+          <div class="row2">
+            <label>Budget <small>optional</small><input name="budget" maxlength="40" placeholder="e.g. USD or Robux"></label>
+            <label>Deadline <small>optional</small><input name="deadline" maxlength="40" placeholder="e.g. next Friday"></label>
+          </div>
+          <label>Message <textarea name="message" required maxlength="3000" placeholder="What do you need? Links to references help."></textarea></label>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div><button class="btn acc" type="submit" id="qfBtn">Send message →</button></div>
+          <div class="fmsg" id="fmsg" role="status"></div>
+        </form>
+        <div class="alt">
+          <button class="handle" id="discordBtn" hidden>discord <span id="discordName"></span></button>
+          <a class="handle" id="robloxBtn" target="_blank" rel="noopener" hidden>roblox <span id="robloxName"></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>© 2026 shimmy.my</span><span>roblox developer · scripting · ui · maps · testing</span></div></footer>
+
+<script>
+/* ---- site settings (edited by the owner's status tool) ---- */
+const SITE = {
+  discord: "",          // Discord username shown on the Ask tab ("" = hidden)
+  roblox: "Shimel_def", // Roblox username
+  formEndpoint: ""      // Formspree endpoint, e.g. https://formspree.io/f/xxxxxx ("" = form shows Discord fallback)
+};
+
+(function(){
+  const $ = id => document.getElementById(id);
+
+  /* tabs */
+  const TABS = ['home','scripting','ui','maps','bugfix','testing','support','ask'];
+  function show(){
+    const id = (location.hash || '#home').slice(1);
+    const tab = TABS.includes(id) ? id : 'home';
+    document.querySelectorAll('section.page').forEach(s => s.classList.toggle('show', s.id === 'p-' + tab));
+    document.querySelectorAll('.tabs a').forEach(a => {
+      const on = a.dataset.tab === tab; a.classList.toggle('active', on);
+      if(on){ a.setAttribute('aria-current','page'); a.scrollIntoView({block:'nearest', inline:'nearest'}); }
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  addEventListener('hashchange', show); show();
+  document.querySelectorAll('a[data-topic]').forEach(a => a.addEventListener('click', () => {
+    const sel = $('topic'); [...sel.options].forEach(o => { if(o.text === a.dataset.topic) sel.value = o.value; });
+  }));
+
+  /* status */
+  const COM = {open:'open', busy:'busy · waitlist', closed:'closed'};
+  function paint(st){
+    const online = !!st.online;
+    const key = COM[st.commissions] ? st.commissions : 'closed';
+    $('dotOnline').className = 'dot' + (online ? ' on' : '');
+    $('txtOnline').textContent = online ? 'online' : 'offline';
+    $('dotCom').className = 'dot ' + key;
+    $('txtCom').textContent = key;
+    $('sOnline').textContent = online ? 'yes' : 'no';
+    $('sOnline').className = 'v ' + (online ? 'on' : 'off');
+    $('sCom').textContent = COM[key]; $('sCom').className = 'v ' + key;
+    $('sReply').textContent = online ? 'fast' : 'when back';
+    if(st.note){ $('sNote').textContent = st.note; $('sNote').hidden = false; } else $('sNote').hidden = true;
+    const d = new Date(st.updated);
+    if(st.updated && !isNaN(d)) $('sUpdated').textContent = d.toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
+  }
+  function load(){
+    fetch('status.json?t=' + Date.now(), {cache:'no-store'})
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(paint)
+      .catch(() => { $('txtCom').textContent = '?'; $('sCom').textContent = 'unavailable'; });
+  }
+  load(); setInterval(load, 60000);
+
+  /* contact handles */
+  if(SITE.discord){
+    $('discordName').textContent = SITE.discord; $('discordBtn').hidden = false;
+    $('discordBtn').onclick = () => {
+      const m = $('fmsg');
+      (navigator.clipboard ? navigator.clipboard.writeText(SITE.discord) : Promise.reject())
+        .then(() => { m.className = 'fmsg ok'; m.textContent = 'copied "' + SITE.discord + '": add me on Discord'; },
+              () => { m.className = 'fmsg'; m.textContent = 'discord: ' + SITE.discord; });
+    };
+  }
+  if(SITE.roblox){
+    $('robloxName').textContent = SITE.roblox; $('robloxBtn').hidden = false;
+    $('robloxBtn').href = 'https://www.roblox.com/search/users?keyword=' + encodeURIComponent(SITE.roblox);
+  }
+
+  /* form */
+  const form = $('qf'), msg = $('fmsg'), btn = $('qfBtn');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    if(!fd.get('discord').trim() || !fd.get('message').trim()){
+      msg.className = 'fmsg err'; msg.textContent = 'Fill in your Discord username and a message.'; return;
+    }
+    if(!SITE.formEndpoint){
+      msg.className = 'fmsg err';
+      msg.textContent = SITE.discord ? 'The form is offline right now. Message me on Discord: ' + SITE.discord : 'The form is offline right now. Please try again later.';
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending…'; msg.className = 'fmsg'; msg.textContent = '';
+    fetch(SITE.formEndpoint, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(() => { form.reset(); msg.className = 'fmsg ok'; msg.textContent = 'Sent. I\'ll reply on Discord.'; })
+      .catch(() => { msg.className = 'fmsg err'; msg.textContent = 'That didn\'t send. Try again' + (SITE.discord ? ' or message me on Discord: ' + SITE.discord : '') + '.'; })
+      .finally(() => { btn.disabled = false; btn.textContent = 'Send message →'; });
+  });
+})();
+</script>
+</body>
+</html>
