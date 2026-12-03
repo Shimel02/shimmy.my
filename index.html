@@ -524,7 +524,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <div class="fmsg" id="fmsg" role="status"></div>
         </form>
         <div class="alt">
-          <button class="handle" id="discordBtn" hidden>discord <span id="discordName"></span></button>
+          <a class="handle" id="discordBtn" target="_blank" rel="noopener" hidden>discord <span id="discordName"></span></a>
           <a class="handle" id="robloxBtn" target="_blank" rel="noopener" hidden>roblox <span id="robloxName"></span></a>
         </div>
       </div>
@@ -539,7 +539,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <script>
 /* ---- site settings (edited by the owner's status tool) ---- */
 const SITE = {
-  discord: "",          // Discord username shown on the Ask tab ("" = hidden)
+  discord: "_shimel",   // Discord username shown on the Ask tab ("" = hidden)
+  discordId: "492039988020772869", // Discord user ID for the profile link
   roblox: "Shimel_def", // Roblox username
   formEndpoint: ""      // Formspree endpoint, e.g. https://formspree.io/f/xxxxxx ("" = form shows Discord fallback)
 };
@@ -593,6 +594,7 @@ const SITE = {
   /* contact handles */
   if(SITE.discord){
     $('discordName').textContent = SITE.discord; $('discordBtn').hidden = false;
+    if(SITE.discordId) $('discordBtn').href = 'https://discord.com/users/' + SITE.discordId;
     $('discordBtn').onclick = () => {
       const m = $('fmsg');
       (navigator.clipboard ? navigator.clipboard.writeText(SITE.discord) : Promise.reject())
