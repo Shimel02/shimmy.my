@@ -334,13 +334,40 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <!-- SCRIPTING-EXAMPLES:START -->
   <section class="packs" aria-labelledby="scrExH">
     <h2 id="scrExH">Examples</h2>
-    <p class="lead">Recordings from Studio play-tests. Open a folder to watch.</p>
+    <p class="lead">Recordings and screenshots from Studio play-tests. Open a folder to see more.</p>
     <div class="folders">
       <a class="folder" href="#scripting/movement">
         <span class="fimg"><img src="scripting/movement/poster-sm.jpg" alt="" width="720" height="392" loading="lazy" decoding="async"></span>
         <span class="fnum">Folder 1</span><span class="fname">Simple movement</span>
         <span class="fstat">Video, 1 min 17 s</span>
       </a>
+      <!-- PORTFOLIO-FOLDERS:START -->
+      <a class="folder" href="#scripting/petsim">
+        <span class="fimg"><img src="scripting/petsim/01_overview-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
+        <span class="fnum">Folder 2</span><span class="fname">Pet sim zone</span>
+        <span class="fstat">6 screenshots</span>
+      </a>
+      <a class="folder" href="#scripting/vfx">
+        <span class="fimg"><img src="scripting/vfx/02_fireball-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
+        <span class="fnum">Folder 3</span><span class="fname">Ability effects</span>
+        <span class="fstat">8 screenshots</span>
+      </a>
+      <a class="folder" href="#scripting/enemy-ai">
+        <span class="fimg"><img src="scripting/enemy-ai/02_fight_telegraphs-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
+        <span class="fnum">Folder 4</span><span class="fname">Enemy AI</span>
+        <span class="fstat">5 screenshots</span>
+      </a>
+      <a class="folder" href="#scripting/trading">
+        <span class="fimg"><img src="scripting/trading/01_inventory-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
+        <span class="fnum">Folder 5</span><span class="fname">Inventory and trading</span>
+        <span class="fstat">4 screenshots</span>
+      </a>
+      <a class="folder" href="#scripting/obby">
+        <span class="fimg"><img src="scripting/obby/02_run_hud-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
+        <span class="fnum">Folder 6</span><span class="fname">Obby with timer and leaderboard</span>
+        <span class="fstat">4 screenshots</span>
+      </a>
+      <!-- PORTFOLIO-FOLDERS:END -->
     </div>
     <div class="pack" data-pack="movement" hidden>
       <a class="back" href="#scripting">← All examples</a>
@@ -364,6 +391,113 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <li>Platforms that vanish after you cross</li>
       </ul>
     </div>
+    <!-- PORTFOLIO-PACKS:START -->
+    <div class="pack" data-pack="petsim" hidden>
+      <a class="back" href="#scripting">← All examples</a>
+      <h3 class="pname"><span>Folder 2</span>Pet sim zone</h3>
+      <p class="pmeta">A pet-simulator slice: things to break for coins, egg hatching, pets that follow you and farm, and a paid gate to a second island. Built from parts, tested in a Studio play-test.</p>
+      <div class="scenes">
+        <figure><a class="zoom" href="scripting/petsim/01_overview.jpg" data-cap="Pet sim zone: Starter island"><img src="scripting/petsim/01_overview-sm.jpg" alt="Starter island" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Starter island</figcaption></figure>
+        <figure><a class="zoom" href="scripting/petsim/02_pets_attacking.jpg" data-cap="Pet sim zone: Pets attacking a chest"><img src="scripting/petsim/02_pets_attacking-sm.jpg" alt="Pets attacking a chest" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Pets attacking a chest</figcaption></figure>
+        <figure><a class="zoom" href="scripting/petsim/03_egg_hatch.jpg" data-cap="Pet sim zone: Egg hatch screen"><img src="scripting/petsim/03_egg_hatch-sm.jpg" alt="Egg hatch screen" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Egg hatch screen</figcaption></figure>
+        <figure><a class="zoom" href="scripting/petsim/04_gate_zone2.jpg" data-cap="Pet sim zone: Gate to zone 2"><img src="scripting/petsim/04_gate_zone2-sm.jpg" alt="Gate to zone 2" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Gate to zone 2</figcaption></figure>
+        <figure><a class="zoom" href="scripting/petsim/05_egg_stand.jpg" data-cap="Pet sim zone: Egg stand"><img src="scripting/petsim/05_egg_stand-sm.jpg" alt="Egg stand" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Egg stand</figcaption></figure>
+        <figure><a class="zoom" href="scripting/petsim/06_zone2.jpg" data-cap="Pet sim zone: Zone 2 island"><img src="scripting/petsim/06_zone2-sm.jpg" alt="Zone 2 island" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Zone 2 island</figcaption></figure>
+      </div>
+      <h4 class="shown">What it does</h4>
+      <ul class="list cols">
+        <li>Breakable coin piles, crates and chests with health bars</li>
+        <li>Coins fly into the counter when something breaks</li>
+        <li>Egg hatching with weighted rarities and a hatch animation</li>
+        <li>Pets follow you in formation and attack nearby breakables</li>
+        <li>Paid gate that opens only for the player who bought it</li>
+        <li>Server checks every click, purchase and hatch</li>
+      </ul>
+    </div>
+    <div class="pack" data-pack="vfx" hidden>
+      <a class="back" href="#scripting">← All examples</a>
+      <h3 class="pname"><span>Folder 3</span>Ability effects</h3>
+      <p class="pmeta">6 ability effects made only from parts, trails, particles and lights, with no uploaded assets. Each one is a module you call with play(from, to). The demo has an ability bar, server-checked damage and training dummies.</p>
+      <div class="scenes">
+        <figure><a class="zoom" href="scripting/vfx/02_fireball.jpg" data-cap="Ability effects: Fireball explosion"><img src="scripting/vfx/02_fireball-sm.jpg" alt="Fireball explosion" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Fireball explosion</figcaption></figure>
+        <figure><a class="zoom" href="scripting/vfx/03_lightning.jpg" data-cap="Ability effects: Lightning strike"><img src="scripting/vfx/03_lightning-sm.jpg" alt="Lightning strike" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Lightning strike</figcaption></figure>
+        <figure><a class="zoom" href="scripting/vfx/04_ice_spikes.jpg" data-cap="Ability effects: Ice spike burst"><img src="scripting/vfx/04_ice_spikes-sm.jpg" alt="Ice spike burst" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Ice spike burst</figcaption></figure>
+        <figure><a class="zoom" href="scripting/vfx/05_heal_aura.jpg" data-cap="Ability effects: Heal aura"><img src="scripting/vfx/05_heal_aura-sm.jpg" alt="Heal aura" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Heal aura</figcaption></figure>
+        <figure><a class="zoom" href="scripting/vfx/06_twin_slash.jpg" data-cap="Ability effects: Twin slash"><img src="scripting/vfx/06_twin_slash-sm.jpg" alt="Twin slash" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Twin slash</figcaption></figure>
+        <figure><a class="zoom" href="scripting/vfx/07_shock_dash.jpg" data-cap="Ability effects: Shock dash"><img src="scripting/vfx/07_shock_dash-sm.jpg" alt="Shock dash" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Shock dash</figcaption></figure>
+        <figure><a class="zoom" href="scripting/vfx/01_overview.jpg" data-cap="Ability effects: Demo arena"><img src="scripting/vfx/01_overview-sm.jpg" alt="Demo arena" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Demo arena</figcaption></figure>
+        <figure><a class="zoom" href="scripting/vfx/08_dummy_down.jpg" data-cap="Ability effects: Dummy knocked down"><img src="scripting/vfx/08_dummy_down-sm.jpg" alt="Dummy knocked down" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Dummy knocked down</figcaption></figure>
+      </div>
+      <h4 class="shown">What it does</h4>
+      <ul class="list cols">
+        <li>Fireball, Lightning, Ice Spikes, Heal Aura, Twin Slash, Shock Dash</li>
+        <li>Ability bar on keys 1-6 with cooldown timers</li>
+        <li>Server checks cooldowns and range before any damage</li>
+        <li>Camera shake, light flashes and floating damage numbers</li>
+        <li>Dummies fall over at 0 HP and stand back up</li>
+      </ul>
+    </div>
+    <div class="pack" data-pack="enemy-ai" hidden>
+      <a class="back" href="#scripting">← All examples</a>
+      <h3 class="pname"><span>Folder 4</span>Enemy AI</h3>
+      <p class="pmeta">Enemies that patrol, spot you, chase you around walls, warn before they attack, and walk home when they lose you. Three enemy types and a sword to fight them with.</p>
+      <div class="scenes">
+        <figure><a class="zoom" href="scripting/enemy-ai/02_fight_telegraphs.jpg" data-cap="Enemy AI: Grunt winding up, thrower&#x27;s landing marker"><img src="scripting/enemy-ai/02_fight_telegraphs-sm.jpg" alt="Grunt winding up, thrower&#x27;s landing marker" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Grunt winding up, thrower&#x27;s landing marker</figcaption></figure>
+        <figure><a class="zoom" href="scripting/enemy-ai/04_grunt_windup.jpg" data-cap="Enemy AI: Grunt raising its club"><img src="scripting/enemy-ai/04_grunt_windup-sm.jpg" alt="Grunt raising its club" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Grunt raising its club</figcaption></figure>
+        <figure><a class="zoom" href="scripting/enemy-ai/03_thrower_marker.jpg" data-cap="Enemy AI: Thrower aiming at the player"><img src="scripting/enemy-ai/03_thrower_marker-sm.jpg" alt="Thrower aiming at the player" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Thrower aiming at the player</figcaption></figure>
+        <figure><a class="zoom" href="scripting/enemy-ai/05_enemy_types.jpg" data-cap="Enemy AI: Grunt, Runner and Thrower"><img src="scripting/enemy-ai/05_enemy_types-sm.jpg" alt="Grunt, Runner and Thrower" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Grunt, Runner and Thrower</figcaption></figure>
+        <figure><a class="zoom" href="scripting/enemy-ai/01_arena.jpg" data-cap="Enemy AI: Test arena"><img src="scripting/enemy-ai/01_arena-sm.jpg" alt="Test arena" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Test arena</figcaption></figure>
+      </div>
+      <h4 class="shown">What it does</h4>
+      <ul class="list cols">
+        <li>Idle, patrol, chase, attack and return states</li>
+        <li>Pathfinding around walls, line-of-sight checks</li>
+        <li>Attacks are telegraphed so players can dodge</li>
+        <li>Melee grunt, fast runner, ranged thrower</li>
+        <li>Health bars, death and respawn</li>
+        <li>Procedural walk and attack animation, no animation assets</li>
+      </ul>
+    </div>
+    <div class="pack" data-pack="trading" hidden>
+      <a class="back" href="#scripting">← All examples</a>
+      <h3 class="pname"><span>Folder 5</span>Inventory and trading</h3>
+      <p class="pmeta">An inventory screen and a safe trading system. The server owns every item, so trades can&#x27;t be faked or swapped at the last second.</p>
+      <div class="scenes">
+        <figure><a class="zoom" href="scripting/trading/01_inventory.jpg" data-cap="Inventory and trading: Inventory"><img src="scripting/trading/01_inventory-sm.jpg" alt="Inventory" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Inventory</figcaption></figure>
+        <figure><a class="zoom" href="scripting/trading/02_trade_offer.jpg" data-cap="Inventory and trading: Trade window"><img src="scripting/trading/02_trade_offer-sm.jpg" alt="Trade window" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Trade window</figcaption></figure>
+        <figure><a class="zoom" href="scripting/trading/03_trade_countdown.jpg" data-cap="Inventory and trading: Both accepted, countdown"><img src="scripting/trading/03_trade_countdown-sm.jpg" alt="Both accepted, countdown" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Both accepted, countdown</figcaption></figure>
+        <figure><a class="zoom" href="scripting/trading/04_plaza.jpg" data-cap="Inventory and trading: Trading plaza"><img src="scripting/trading/04_plaza-sm.jpg" alt="Trading plaza" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Trading plaza</figcaption></figure>
+      </div>
+      <h4 class="shown">What it does</h4>
+      <ul class="list cols">
+        <li>Item grid with tabs, search and sorting</li>
+        <li>Equip, lock and NEW badges</li>
+        <li>Both players accept, then a 3-second countdown</li>
+        <li>Any change to an offer resets both accepts</li>
+        <li>Locked or missing items are refused by the server</li>
+        <li>Merchant bot to trade with</li>
+      </ul>
+    </div>
+    <div class="pack" data-pack="obby" hidden>
+      <a class="back" href="#scripting">← All examples</a>
+      <h3 class="pname"><span>Folder 6</span>Obby with timer and leaderboard</h3>
+      <p class="pmeta">A 5-section obby with checkpoints, a speedrun timer measured on the server, personal bests and a top-10 board. Obstacles are tagged parts, so new ones need no code.</p>
+      <div class="scenes">
+        <figure><a class="zoom" href="scripting/obby/02_run_hud.jpg" data-cap="Obby with timer and leaderboard: Run timer and progress"><img src="scripting/obby/02_run_hud-sm.jpg" alt="Run timer and progress" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Run timer and progress</figcaption></figure>
+        <figure><a class="zoom" href="scripting/obby/03_finish.jpg" data-cap="Obby with timer and leaderboard: Finish screen"><img src="scripting/obby/03_finish-sm.jpg" alt="Finish screen" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Finish screen</figcaption></figure>
+        <figure><a class="zoom" href="scripting/obby/04_leaderboard.jpg" data-cap="Obby with timer and leaderboard: Leaderboard wall"><img src="scripting/obby/04_leaderboard-sm.jpg" alt="Leaderboard wall" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Leaderboard wall</figcaption></figure>
+        <figure><a class="zoom" href="scripting/obby/01_course.jpg" data-cap="Obby with timer and leaderboard: The course"><img src="scripting/obby/01_course-sm.jpg" alt="The course" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>The course</figcaption></figure>
+      </div>
+      <h4 class="shown">What it does</h4>
+      <ul class="list cols">
+        <li>Jumps, lava, moving platforms, spinner, fading tiles</li>
+        <li>Checkpoints count only in order</li>
+        <li>Timer measured on the server, too-fast runs rejected</li>
+        <li>Personal best and top-10 leaderboard</li>
+        <li>R to restart a run</li>
+      </ul>
+    </div>
+    <!-- PORTFOLIO-PACKS:END -->
   </section>
 <!-- SCRIPTING-EXAMPLES:END -->
     <div class="spec">
