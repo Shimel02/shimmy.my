@@ -8,281 +8,275 @@
 <meta property="og:title" content="Shimmy · Roblox Developer">
 <meta property="og:description" content="Roblox scripting, game UI, maps, bug fixes, testing and support.">
 <meta property="og:url" content="https://shimmy.my/">
-<meta name="theme-color" content="#0a0b0d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0b0d'/%3E%3Cpath d='M9 11l6 5-6 5' fill='none' stroke='%23c8ff4d' stroke-width='3' stroke-linecap='square'/%3E%3Cpath d='M17 22h7' stroke='%23c8ff4d' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5e45'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23ffffff'%3Es%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0a0b0d; --panel:#101216; --panel2:#14171c; --line:#1f242b; --line2:#2a3038;
-  --ink:#e9ecef; --muted:#8a929c; --dim:#5b636d;
-  --acc:#c8ff4d; --acc-ink:#0a0b0d; --amber:#ffb547; --red:#ff5d5d;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  --head:"Space Grotesk",Inter,system-ui,sans-serif;
+  color-scheme:light;
+  --bg:#f6f4ef; --surface:#fffdf9; --sunk:#efece5; --line:#e2ddd2; --line2:#cfc8ba;
+  --ink:#1d1c1a; --muted:#57534b; --dim:#6f6a60;
+  --acc:#1d5e45; --acc-hover:#164a36; --acc-soft:#e3eee8;
+  --busy:#8a5300; --busy-soft:#f6ead6; --bad:#a3342a; --bad-soft:#f7e3e0;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.02em}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--acc);text-underline-offset:3px}
+a:hover{color:var(--acc-hover)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;color:var(--ink)}
 button,input,select,textarea{font:inherit;color:inherit}
-::selection{background:var(--acc);color:var(--acc-ink)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+::selection{background:var(--acc-soft)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 @media(min-width:720px){.wrap{padding:0 32px}}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:8px 14px;z-index:50;text-decoration:none}
+.skip:focus{top:8px;color:#fff}
 
-/* ---------- header ---------- */
-header.top{position:sticky;top:0;z-index:20;background:rgba(10,11,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
-.logo{font:700 16px var(--mono);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
-.logo span{color:var(--acc)}
-.logo em{font-style:normal;color:var(--dim)}
-.readout{display:flex;gap:18px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
-.readout b{font-weight:700;color:var(--ink)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:7px;vertical-align:1px}
-.dot.on{background:var(--acc);box-shadow:0 0 10px var(--acc)}
-.dot.open{background:var(--acc)} .dot.busy{background:var(--amber)} .dot.closed{background:var(--red)}
-@media(max-width:560px){.readout .hide-xs{display:none}.readout{gap:12px}}
-.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);margin:0 -16px;padding:0 16px}
-@media(min-width:720px){.tabs{margin:0 -32px;padding:0 32px}}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font:600 21px var(--serif);text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo:hover{color:var(--ink)}
+.logo span{color:var(--dim);font-weight:400}
+.readout{display:flex;gap:16px;font-size:14px;color:var(--muted);white-space:nowrap}
+.readout b{font-weight:600;color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#a29c90;margin-right:7px;vertical-align:0}
+.dot.on,.dot.open{background:var(--acc)} .dot.busy{background:#c98a1d} .dot.closed{background:var(--bad)}
+@media(max-width:560px){.readout .hide-xs{display:none}.readout{gap:12px;font-size:13px}}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 12px}
+@media(min-width:720px){.tabs{margin:0 -32px;padding:0 26px}}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:none;text-decoration:none;font:500 13px var(--mono);color:var(--muted);padding:12px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs a i{font-style:normal;color:var(--dim);margin-right:6px}
+.tabs a{flex:none;text-decoration:none;font-size:15px;color:var(--muted);padding:10px 10px 12px;border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink)}
-.tabs a.active{color:var(--ink);border-bottom-color:var(--acc)}
-.tabs a.active i{color:var(--acc)}
+.tabs a.active{color:var(--ink);font-weight:600;border-bottom-color:var(--acc)}
+.tabs a:focus-visible{outline-offset:-3px}
 
-/* ---------- pages ---------- */
+/* pages */
 section.page{display:none}
-section.page.show{display:block;animation:in .3s ease}
+section.page.show{display:block;animation:in .2s ease-out}
 @keyframes in{from{opacity:0}to{opacity:1}}
-.label{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--acc)}
-.label::before{content:"// "}
-.blk{padding:72px 0;border-bottom:1px solid var(--line)}
-.blk:last-child{border-bottom:0}
-h2.sec{font-size:clamp(30px,4.5vw,48px);margin:14px 0 14px}
-p.lead{font-size:clamp(16px,1.8vw,18px);color:var(--muted);max-width:40em;margin:0}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;font:600 14px var(--mono);text-decoration:none;border:1px solid var(--line2);background:transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.btn:hover{border-color:var(--ink)}
-.btn.acc{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.btn.acc:hover{background:#d8ff7a}
+.eyebrow{display:block;font-size:14px;font-weight:600;color:var(--acc);margin-bottom:12px}
+.blk{padding:64px 0;border-top:1px solid var(--line)}
+h2.sec{font-size:clamp(28px,4vw,38px);margin:0 0 12px}
+p.lead{font-size:clamp(17px,1.8vw,19px);color:var(--muted);max-width:36em;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 20px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--line2);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s}
+.btn:hover{border-color:var(--ink);color:var(--ink)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.acc:hover{background:var(--acc-hover);border-color:var(--acc-hover);color:#fff}
+.btn[disabled]{opacity:.6;cursor:progress}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 
 /* hero */
-.hero{position:relative;padding:88px 0 72px;border-bottom:1px solid var(--line);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 70% at 30% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 30% 40%,#000 20%,transparent 75%);opacity:.55;pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:end}
-@media(min-width:960px){.hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
-.hero h1{font-size:clamp(44px,7.4vw,88px);font-weight:700;letter-spacing:-.035em;margin:18px 0 22px}
-.hero h1 .a{color:var(--acc)}
-.hero p.lead{margin-bottom:32px}
-.term{background:var(--panel);border:1px solid var(--line2);font:13px/1.9 var(--mono)}
-.term-h{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line2);color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.term-h i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
-.term-h span{margin-left:auto}
-.term-b{padding:14px 16px 16px}
-.term-b .p{color:var(--dim)}
-.term-b .p::before{content:"$ ";color:var(--acc)}
-.kv{display:flex;gap:8px}
-.kv .k{color:var(--muted);flex:none}
-.kv .fill{flex:1;overflow:hidden;color:var(--line2);white-space:nowrap}
-.kv .fill::before{content:"................................................................................"}
-.kv .v{flex:none;font-weight:700}
-.v.on,.v.open{color:var(--acc)} .v.off{color:var(--muted)} .v.busy{color:var(--amber)} .v.closed{color:var(--red)}
-.term-note{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);color:var(--ink)}
-.term-note::before{content:"> ";color:var(--acc)}
-.cursor{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+.hero{padding:64px 0 64px}
+@media(min-width:960px){.hero{padding:88px 0 80px}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px}}
+.hero h1{font-size:clamp(36px,4.8vw,54px);letter-spacing:-.01em;margin:0 0 20px;max-width:15em}
+.hero p.lead{margin-bottom:28px}
+.hero .fine{margin:20px 0 0;font-size:15px;color:var(--dim)}
 
-/* capability index */
-.index{margin-top:40px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
-@media(min-width:820px){.row{grid-template-columns:64px minmax(0,1fr) minmax(0,1.3fr) 28px;gap:24px}}
-.row .n{font:500 13px var(--mono);color:var(--dim)}
-.row h3{font-size:clamp(22px,2.6vw,30px)}
-.row p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.row .tags{display:none;flex-wrap:wrap;gap:6px}
-@media(min-width:820px){.row .tags{display:flex}.row p{display:none}}
-.tag{font:12px var(--mono);color:var(--muted);border:1px solid var(--line2);padding:3px 8px}
-.row .arr{font:18px var(--mono);color:var(--dim);transition:transform .2s,color .2s}
-.row:hover{background:linear-gradient(90deg,var(--panel),transparent)}
-.row:hover .n,.row:hover .arr{color:var(--acc)}
-.row:hover .arr{transform:translateX(4px)}
+/* availability card (live data from status.json) */
+.avail{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+@media(min-width:720px){.avail{padding:28px}}
+.avail h2{font-size:22px;margin-bottom:4px}
+.avail .sub{margin:0 0 18px;font-size:14px;color:var(--dim)}
+.avail dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line)}
+.avail dt,.avail dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.avail dt{color:var(--muted);padding-right:16px}
+.avail dd{text-align:right;font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:600;background:var(--sunk);color:var(--muted)}
+.pill.on,.pill.open{background:var(--acc-soft);color:var(--acc)}
+.pill.busy{background:var(--busy-soft);color:var(--busy)}
+.pill.closed{background:var(--bad-soft);color:var(--bad)}
+.avail .upd{font-weight:400;color:var(--muted);font-size:15px}
+.avail .note{margin:16px 0 0;padding:12px 14px;background:var(--sunk);border-radius:6px;font-size:15px}
+.avail .btn{width:100%;margin-top:20px}
 
-/* pipeline / steps */
-.grid4{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:40px}
-@media(min-width:640px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1000px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cell{padding:24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
-.cell .n{font:500 12px var(--mono);color:var(--acc)}
-.cell h3{font-size:20px;margin:10px 0 6px}
-.cell p{margin:0;color:var(--muted);font-size:15px}
-.cell code{font:13px var(--mono);color:var(--ink);background:var(--panel2);padding:1px 6px}
-.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1fr);counter-reset:s}
-@media(min-width:900px){.steps{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.steps li{counter-increment:s;padding:22px 20px 22px 0;border-top:1px solid var(--line2);position:relative}
-@media(min-width:900px){.steps li{padding:24px 20px 0 0}}
-.steps li::before{content:"0" counter(s);font:500 12px var(--mono);color:var(--dim);display:block;margin-bottom:10px}
-.steps li::after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--line2)}
-.steps li.key::before{color:var(--acc)}
-.steps li.key::after{background:var(--acc)}
-.steps li.key{border-top-color:var(--acc)}
-.steps b{display:block;font:600 19px var(--head);margin-bottom:4px}
-.steps span{color:var(--muted);font-size:15px}
+/* services index */
+.index{margin-top:32px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 24px;grid-template-areas:"t a" "d a";gap:4px 16px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background-color .15s}
+@media(min-width:820px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 24px;grid-template-areas:"t d a";gap:32px}}
+.row h3{grid-area:t}.row p{grid-area:d}.row .arr{grid-area:a}
+.row h3{font-size:22px}
+.row p{margin:4px 0 0;color:var(--muted);font-size:16px}
+@media(min-width:820px){.row p{margin:0}}
+.row .arr{color:var(--dim);font-size:20px;transition:transform .15s}
+.row:hover{background:var(--surface);color:var(--ink)}
+.row:hover .arr{color:var(--acc);transform:translateX(3px)}
+
+/* checks list + steps */
+.checks{margin:28px 0 0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.checks > div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+@media(min-width:720px){.checks > div{grid-template-columns:220px minmax(0,1fr);gap:24px}}
+.checks dt{font-weight:600}
+.checks dd{margin:0;color:var(--muted)}
+code{font:.88em var(--mono);background:var(--sunk);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.steps{list-style:none;padding:0;margin:28px 0 0;counter-reset:s;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}}
+.steps li{counter-increment:s;padding:16px 0 16px 44px;position:relative;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.steps li{padding:52px 0 0;border:0;border-top:2px solid var(--line2)}}
+.steps li::before{content:counter(s);position:absolute;left:0;top:16px;width:30px;height:30px;border-radius:50%;background:var(--sunk);color:var(--muted);font-weight:600;font-size:15px;display:grid;place-items:center}
+@media(min-width:900px){.steps li::before{top:12px}}
+.steps li.key::before{background:var(--acc);color:#fff}
+@media(min-width:900px){.steps li.key{border-top-color:var(--acc)}}
+.steps b{display:block;font:600 19px var(--serif);margin-bottom:4px}
+.steps span{color:var(--muted);font-size:16px}
 
 /* service pages */
-.svc-head{padding:72px 0 48px;border-bottom:1px solid var(--line)}
-.svc-head h1{font-size:clamp(38px,6vw,68px);font-weight:700;letter-spacing:-.03em;margin:16px 0 18px;max-width:14em}
-.spec{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line)}
-@media(min-width:900px){.spec{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.spec > div{padding:32px 0;border-top:1px solid var(--line)}
-.spec > div:first-child{border-top:0}
-@media(min-width:900px){.spec > div{padding:36px 28px 40px;border-top:0;border-left:1px solid var(--line)}.spec > div:first-child{padding-left:0;border-left:0}}
-.spec h3{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:16px}
-.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.svc-head{padding:56px 0 40px}
+@media(min-width:960px){.svc-head{padding:72px 0 48px}}
+.svc-head h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em;margin:0 0 16px;max-width:16em}
+.spec{border-top:1px solid var(--line)}
+.spec > div{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:24px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.spec > div{grid-template-columns:200px minmax(0,1fr);gap:32px;padding:28px 0}}
+.spec h3{font:600 15px var(--sans);color:var(--muted);padding-top:2px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:40em}
 .list li{padding-left:22px;position:relative}
-.list li::before{content:"+";position:absolute;left:0;font:700 14px/1.65 var(--mono);color:var(--acc)}
+.list li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .list.no li{color:var(--muted)}
-.list.no li::before{content:"−";color:var(--dim)}
-.quote{border:1px solid var(--line2);padding:14px 16px;background:var(--panel)}
-.quote b{display:block;font:700 15px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
-.quote span{color:var(--muted);font-size:14px}
+.list.no li::before{background:transparent;border:1.5px solid var(--dim);width:8px;height:8px;box-sizing:border-box}
+.quote b{display:block;font:600 22px var(--serif)}
+.quote span{display:block;color:var(--muted);max-width:36em;margin-top:2px}
 
 /* faq */
-.faq{margin-top:28px;border-top:1px solid var(--line)}
+h2.faqh{font-size:24px;margin:48px 0 8px}
+.faq{border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:500}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"[+]";font:500 13px var(--mono);color:var(--dim);flex:none;padding-top:2px}
-.faq details[open] summary::after{content:"[−]";color:var(--acc)}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--dim);flex:none}
+.faq details[open] summary::after{content:"\2212";color:var(--acc)}
 .faq summary:hover{color:var(--acc)}
-.faq details p{margin:0 0 20px;color:var(--muted);max-width:46em}
-.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:40px 0 72px}
-.cta p{margin:0;font:600 clamp(20px,2.4vw,26px) var(--head)}
+.faq details p{margin:0 0 18px;color:var(--muted);max-width:44em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin:48px 0 72px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.cta p{margin:0;font:600 clamp(20px,2.2vw,24px) var(--serif)}
 
 /* ask */
-.ask{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;padding:56px 0 80px}
-@media(min-width:960px){.ask{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
-.panel{background:var(--panel);border:1px solid var(--line2);padding:24px}
+.ask{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;padding:0 0 80px}
+@media(min-width:960px){.ask{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}}
+.ask h2{font-size:24px;margin:0 0 8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
 @media(min-width:720px){.panel{padding:32px}}
-.subh{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
 form.qf{display:grid;gap:18px;margin-top:20px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 @media(min-width:600px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-label{display:grid;gap:8px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-label small{font-size:11px;color:var(--dim);text-transform:none;letter-spacing:0}
-input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:0;padding:12px 14px;font:15px Inter,sans-serif;color:var(--ink);outline:none;text-transform:none;letter-spacing:0}
-select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
-select option{background:var(--panel)}
-input::placeholder,textarea::placeholder{color:var(--dim)}
-input:focus,select:focus,textarea:focus{border-color:var(--acc)}
-textarea{min-height:140px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px}
+label input,label select,label textarea{display:block;margin-top:6px}
+label small{font-weight:400;color:var(--dim);font-size:14px;margin-left:4px}
+input,select,textarea{width:100%;background:#fff;border:1px solid var(--line2);border-radius:6px;padding:11px 13px;font-size:16px;font-weight:400;color:var(--ink)}
+select{appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 15px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+input::placeholder,textarea::placeholder{color:#736d62}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--bad);background:#fffaf9}
+.ferr{display:block;margin-top:6px;font-weight:400;font-size:14px;color:var(--bad)}
+textarea{min-height:150px;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.fmsg{min-height:22px;font:500 13px var(--mono)}
-.fmsg.ok{color:var(--acc)} .fmsg.err{color:var(--red)}
-.alt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line2)}
-.handle{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);padding:9px 12px;border:1px solid var(--line2);background:transparent;cursor:pointer;text-decoration:none;color:var(--ink)}
-.handle:hover{border-color:var(--acc)}
-.handle span{color:var(--muted)}
+.fmsg{min-height:24px;font-size:15px}
+.fmsg.ok{color:var(--acc)} .fmsg.err{color:var(--bad)}
+.alt{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.alt p{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.alt .btns{gap:10px}
+.handle{display:inline-flex;align-items:center;gap:8px;min-height:42px;font-size:15px;padding:8px 14px;border:1px solid var(--line2);border-radius:6px;background:#fff;cursor:pointer;text-decoration:none;color:var(--ink)}
+.handle:hover{border-color:var(--ink);color:var(--ink)}
+.handle span{font-family:var(--mono);font-size:14px;color:var(--muted)}
 
-footer{border-top:1px solid var(--line);padding:28px 0 40px;font:12px var(--mono);color:var(--dim)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <div class="bar">
-      <a class="logo" href="#home"><span>&gt;</span> shimmy<em>.my</em></a>
+      <a class="logo" href="#home">shimmy<span>.my</span></a>
       <div class="readout" aria-live="polite">
-        <span><span class="dot" id="dotOnline"></span><b id="txtOnline">offline</b></span>
-        <span><span class="dot" id="dotCom"></span><span class="hide-xs">comms </span><b id="txtCom">…</b></span>
+        <span><span class="dot" id="dotOnline"></span><b id="txtOnline">Offline</b></span>
+        <span><span class="dot" id="dotCom"></span><span class="hide-xs">Commissions </span><b id="txtCom">…</b></span>
       </div>
     </div>
     <nav class="tabs" aria-label="Pages">
-      <a href="#home" data-tab="home"><i>00</i>home</a>
-      <a href="#scripting" data-tab="scripting"><i>01</i>scripting</a>
-      <a href="#ui" data-tab="ui"><i>02</i>ui</a>
-      <a href="#maps" data-tab="maps"><i>03</i>maps</a>
-      <a href="#models" data-tab="models"><i>04</i>models</a>
-      <a href="#bugfix" data-tab="bugfix"><i>05</i>bug-fixes</a>
-      <a href="#testing" data-tab="testing"><i>06</i>testing</a>
-      <a href="#support" data-tab="support"><i>07</i>support</a>
-      <a href="#ask" data-tab="ask"><i>08</i>ask</a>
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#scripting" data-tab="scripting">Scripting</a>
+      <a href="#ui" data-tab="ui">UI</a>
+      <a href="#maps" data-tab="maps">Maps</a>
+      <a href="#models" data-tab="models">Models</a>
+      <a href="#bugfix" data-tab="bugfix">Bug fixes</a>
+      <a href="#testing" data-tab="testing">Testing</a>
+      <a href="#support" data-tab="support">Support</a>
+      <a href="#ask" data-tab="ask">Ask</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ================= HOME ================= -->
 <section class="page" id="p-home">
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="label">Roblox developer</span>
-        <h1>Roblox systems,<br><span class="a">built properly.</span></h1>
-        <p class="lead">I'm Shimmy. I write gameplay systems, game UI, maps and 3D models, and I fix and test existing games. Everything runs server-side, gets tested in Studio, and you see it working before you pay.</p>
-        <div class="btns">
-          <a class="btn acc" href="#ask">Start a project →</a>
-          <a class="btn" href="#scripting">What I do</a>
-        </div>
-      </div>
-      <div class="term" aria-live="polite">
-        <div class="term-h"><i></i><i></i><i></i><span>status</span></div>
-        <div class="term-b">
-          <div class="p">shimmy --status</div>
-          <div class="kv"><span class="k">online</span><span class="fill"></span><span class="v off" id="sOnline">no</span></div>
-          <div class="kv"><span class="k">commissions</span><span class="fill"></span><span class="v" id="sCom">…</span></div>
-          <div class="kv"><span class="k">replies</span><span class="fill"></span><span class="v" id="sReply">when back</span></div>
-          <div class="kv"><span class="k">updated</span><span class="fill"></span><span class="v" id="sUpdated" style="font-weight:400;color:var(--muted)">—</span></div>
-          <div class="term-note" id="sNote" hidden></div>
-          <div style="margin-top:6px"><span class="cursor"></span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="wrap">
+    <div class="hero hero-grid">
+      <div>
+        <span class="eyebrow">Roblox developer for hire</span>
+        <h1>Roblox scripting, UI, maps and models, tested before you pay.</h1>
+        <p class="lead">I'm Shimmy. I build gameplay systems, game UI, maps and low-poly models, and I fix and test games that already exist. Every job gets a fixed quote first, and you see the finished work before any money changes hands.</p>
+        <div class="btns">
+          <a class="btn acc" href="#ask">Ask for a quote</a>
+          <a class="btn" href="#scripting">See the services</a>
+        </div>
+      </div>
+      <aside class="avail" aria-labelledby="availH" aria-live="polite">
+        <h2 id="availH">Availability</h2>
+        <p class="sub">Set by me, refreshed on this page every minute.</p>
+        <dl>
+          <dt>Online now</dt><dd><span class="pill" id="sOnline">No</span></dd>
+          <dt>Commissions</dt><dd><span class="pill" id="sCom">…</span></dd>
+          <dt>Replies</dt><dd id="sReply">When I'm back</dd>
+          <dt>Last updated</dt><dd class="upd" id="sUpdated">Not loaded yet</dd>
+        </dl>
+        <p class="note" id="sNote" hidden></p>
+        <a class="btn acc" href="#ask">Send a question</a>
+      </aside>
+    </div>
+
     <div class="blk">
-      <span class="label">Services</span>
       <h2 class="sec">What I can do for your game</h2>
-      <p class="lead">Each one has its own page: what's included, what you get and common questions.</p>
-      <div class="index">
-        <a class="row" href="#scripting"><span class="n">01</span><div><h3>Scripting &amp; systems</h3><p>Currencies, shops, saving, game passes, quests, survival stats.</p></div><div class="tags"><span class="tag">economy</span><span class="tag">shops</span><span class="tag">profilestore</span><span class="tag">game passes</span><span class="tag">quests</span></div><span class="arr">→</span></a>
-        <a class="row" href="#ui"><span class="n">02</span><div><h3>Game UI</h3><p>Shops, HUDs and menus that work on PC, phone and console.</p></div><div class="tags"><span class="tag">shops</span><span class="tag">hud</span><span class="tag">menus</span><span class="tag">mobile</span><span class="tag">console</span></div><span class="arr">→</span></a>
-        <a class="row" href="#maps"><span class="n">03</span><div><h3>Maps &amp; builds</h3><p>Stylised lobbies and simulator zones, built for performance.</p></div><div class="tags"><span class="tag">lobbies</span><span class="tag">simulator zones</span><span class="tag">stylised</span><span class="tag">low part count</span></div><span class="arr">→</span></a>
-        <a class="row" href="#models"><span class="n">04</span><div><h3>Models</h3><p>Low-poly props, weapons and environment pieces, made in Blender.</p></div><div class="tags"><span class="tag">props</span><span class="tag">weapons</span><span class="tag">environment</span><span class="tag">low-poly</span><span class="tag">fbx</span></div><span class="arr">→</span></a>
-        <a class="row" href="#bugfix"><span class="n">05</span><div><h3>Bug fixes &amp; code review</h3><p>Broken scripts, remotes, saving, plus exploit checks.</p></div><div class="tags"><span class="tag">errors</span><span class="tag">remotes</span><span class="tag">saving</span><span class="tag">exploit audit</span></div><span class="arr">→</span></a>
-        <a class="row" href="#testing"><span class="n">06</span><div><h3>Testing</h3><p>Play-testing and a clear bug report before your players find them.</p></div><div class="tags"><span class="tag">play-testing</span><span class="tag">device sizes</span><span class="tag">unit tests</span><span class="tag">bug report</span></div><span class="arr">→</span></a>
-        <a class="row" href="#support"><span class="n">07</span><div><h3>Support</h3><p>Help after delivery: setup, problems, changes, new features.</p></div><div class="tags"><span class="tag">setup help</span><span class="tag">changes</span><span class="tag">long-term</span></div><span class="arr">→</span></a>
-      </div>
+      <p class="lead">Each service has its own page with what's included, what you get and common questions.</p>
+      <nav class="index" aria-label="Services">
+        <a class="row" href="#scripting"><h3>Scripting and systems</h3><p>Currencies, shops, saving, game passes, quests, survival stats.</p><span class="arr" aria-hidden="true">→</span></a>
+        <a class="row" href="#ui"><h3>Game UI</h3><p>Shops, HUDs and menus laid out for PC, phone and console.</p><span class="arr" aria-hidden="true">→</span></a>
+        <a class="row" href="#maps"><h3>Maps and builds</h3><p>Stylised lobbies and simulator zones with a low part count.</p><span class="arr" aria-hidden="true">→</span></a>
+        <a class="row" href="#models"><h3>Models</h3><p>Low-poly props, weapons and environment pieces made in Blender.</p><span class="arr" aria-hidden="true">→</span></a>
+        <a class="row" href="#bugfix"><h3>Bug fixes and code review</h3><p>Broken scripts, remotes and saving, plus checks for exploitable code.</p><span class="arr" aria-hidden="true">→</span></a>
+        <a class="row" href="#testing"><h3>Testing</h3><p>Play-testing and a bug report, most serious problems first.</p><span class="arr" aria-hidden="true">→</span></a>
+        <a class="row" href="#support"><h3>Support</h3><p>Setup help, fixes and changes for work I've delivered.</p><span class="arr" aria-hidden="true">→</span></a>
+      </nav>
     </div>
 
     <div class="blk">
-      <span class="label">How I build</span>
-      <h2 class="sec">Every project, same pipeline</h2>
-      <p class="lead">The checks every project goes through before delivery.</p>
-      <div class="grid4">
-        <div class="cell"><span class="n">A</span><h3>Formatted &amp; linted</h3><p>Code is formatted with <code>StyLua</code> and linted with <code>Selene</code>.</p></div>
-        <div class="cell"><span class="n">B</span><h3>Strictly typed</h3><p>Luau in strict mode, checked with <code>luau-lsp</code>, so type errors are caught early.</p></div>
-        <div class="cell"><span class="n">C</span><h3>Unit-tested</h3><p>Game logic in ModuleScripts gets automated tests.</p></div>
-        <div class="cell"><span class="n">D</span><h3>Play-tested</h3><p>Every feature is tested in Studio. Bugs get fixed, then tested again.</p></div>
-      </div>
+      <h2 class="sec">Checks before delivery</h2>
+      <p class="lead">Every project goes through these before you see it.</p>
+      <dl class="checks">
+        <div><dt>Formatted and linted</dt><dd>Code is formatted with <code>StyLua</code> and linted with <code>Selene</code>.</dd></div>
+        <div><dt>Strictly typed</dt><dd>Luau in strict mode, checked with <code>luau-lsp</code>, so type errors show up before play-testing.</dd></div>
+        <div><dt>Unit-tested</dt><dd>Game logic in ModuleScripts gets automated tests.</dd></div>
+        <div><dt>Play-tested</dt><dd>Every feature is tested in Studio. Bugs get fixed, then tested again.</dd></div>
+      </dl>
     </div>
 
     <div class="blk">
-      <span class="label">Process</span>
       <h2 class="sec">You see it before you pay</h2>
       <ol class="steps">
-        <li><b>Brief</b><span>Tell me what you need, plus references, a deadline and a budget.</span></li>
+        <li><b>Brief</b><span>Tell me what you need, with references, a deadline and a budget.</span></li>
         <li><b>Quote</b><span>We agree on scope, a fixed price and deliverables in writing.</span></li>
-        <li><b>Build</b><span>Tested in Studio as I go.</span></li>
+        <li><b>Build</b><span>Tested in Studio as it's built.</span></li>
         <li class="key"><b>Preview</b><span>You see the finished result first: a video, screenshots or a test place.</span></li>
-        <li><b>Pay &amp; deliver</b><span>Once payment is confirmed, you get the files.</span></li>
+        <li><b>Pay and deliver</b><span>Once payment is confirmed, you get the files.</span></li>
       </ol>
     </div>
   </div>
@@ -292,7 +286,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="page" id="p-scripting">
   <div class="wrap">
     <div class="svc-head">
-      <span class="label">01 · Scripting &amp; systems</span>
+      <span class="eyebrow">Scripting and systems</span>
       <h1>The code that makes your game run.</h1>
       <p class="lead">Server-authoritative Luau: the server owns every coin, item and stat, so exploiters can't just give themselves money.</p>
     </div>
@@ -312,13 +306,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </ul></div>
       <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Tell me what you need, from one feature to a full system, and I'll give you a fixed price before I start.</span></div></div>
     </div>
+    <h2 class="faqh">Common questions</h2>
     <div class="faq">
       <details><summary>Will saving work in my game?</summary><p>Yes, using ProfileStore. Real saving only runs in a published game with API access turned on, so the final saving test happens in your game. I'll give you a short checklist for it.</p></details>
       <details><summary>Can you add to my existing scripts?</summary><p>Yes. Send me the place file or scripts and I'll build on what you have, keeping your structure.</p></details>
       <details><summary>Can you set up game passes and developer products?</summary><p>Yes. You create the passes or products on Roblox and send me the IDs, and I write and test the purchase code.</p></details>
       <details><summary>Do you make combat systems?</summary><p>Simple combat (tools, damage, hit checks), yes. For advanced fighting-game combat, ask me first with details.</p></details>
     </div>
-    <div class="cta"><p>Need a system built?</p><a class="btn acc" href="#ask" data-topic="Scripting / systems">Ask about scripting →</a></div>
+    <div class="cta"><p>Need a system built?</p><a class="btn acc" href="#ask" data-topic="Scripting / systems">Ask about scripting</a></div>
   </div>
 </section>
 
@@ -326,7 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="page" id="p-ui">
   <div class="wrap">
     <div class="svc-head">
-      <span class="label">02 · Game UI</span>
+      <span class="eyebrow">Game UI</span>
       <h1>Menus and HUDs that work on every screen.</h1>
       <p class="lead">Clean, readable game UI, built and wired to your systems, with layouts checked for PC and phone.</p>
     </div>
@@ -342,12 +337,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </ul></div>
       <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Tell me which screens you need, from one menu to a full UI set, and I'll give you a fixed price before I start.</span></div></div>
     </div>
+    <h2 class="faqh">Common questions</h2>
     <div class="faq">
       <details><summary>Can you match my game's style?</summary><p>Send me screenshots or references and I'll match the colours, fonts and shapes. Bring your own icons for a custom look.</p></details>
       <details><summary>Does it work on mobile?</summary><p>Yes, I lay out every screen for phone as well as PC. Final tap-testing on a real phone is done by you or your testers.</p></details>
       <details><summary>Can you make just the UI, without scripts?</summary><p>Yes. I can deliver the ScreenGui on its own, or wired to your systems.</p></details>
     </div>
-    <div class="cta"><p>Need UI for your game?</p><a class="btn acc" href="#ask" data-topic="UI">Ask about UI →</a></div>
+    <div class="cta"><p>Need UI for your game?</p><a class="btn acc" href="#ask" data-topic="UI">Ask about UI</a></div>
   </div>
 </section>
 
@@ -355,7 +351,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="page" id="p-maps">
   <div class="wrap">
     <div class="svc-head">
-      <span class="label">03 · Maps &amp; builds</span>
+      <span class="eyebrow">Maps and builds</span>
       <h1>Stylised lobbies and simulator zones.</h1>
       <p class="lead">Colourful, part-built environments made for gameplay, with spawn, shops and activity areas built into the layout.</p>
     </div>
@@ -372,12 +368,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </ul></div>
       <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Send me references and the size you need, and I'll give you a fixed price.</span></div></div>
     </div>
+    <h2 class="faqh">Common questions</h2>
     <div class="faq">
       <details><summary>What styles can you build?</summary><p>Stylised, cartoony and low-poly: simulator, obby and lobby styles. Not realistic builds.</p></details>
       <details><summary>Will it lag on mobile?</summary><p>I build from anchored parts and keep the part count down, and you get a part-count report with every build.</p></details>
       <details><summary>How do I see it before paying?</summary><p>You get a video fly-through and screenshots. If you need to walk around it, I can set up a private test place.</p></details>
     </div>
-    <div class="cta"><p>Need a map?</p><a class="btn acc" href="#ask" data-topic="Maps &amp; builds">Ask about a map →</a></div>
+    <div class="cta"><p>Need a map?</p><a class="btn acc" href="#ask" data-topic="Maps &amp; builds">Ask about a map</a></div>
   </div>
 </section>
 
@@ -385,7 +382,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="page" id="p-models">
   <div class="wrap">
     <div class="svc-head">
-      <span class="label">04 · Models</span>
+      <span class="eyebrow">Models</span>
       <h1>Low-poly props and models for your game.</h1>
       <p class="lead">Clean, game-ready 3D models made in Blender, kept light enough to run well on phones.</p>
     </div>
@@ -400,21 +397,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <li>FBX or OBJ, ready to import into Studio</li>
         <li>The .blend source file</li>
         <li>Preview renders</li>
-      </ul>
-      <h3 style="margin-top:28px">Not included</h3><ul class="list no">
+      </ul></div>
+      <div><h3>Not included</h3><ul class="list no">
         <li>Realistic, high-detail models</li>
         <li>Rigged or animated characters</li>
         <li>Hand-painted textures</li>
       </ul></div>
       <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Send me references and how many models you need, and I'll give you a fixed price before I start.</span></div></div>
     </div>
+    <h2 class="faqh">Common questions</h2>
     <div class="faq">
       <details><summary>What style do you model in?</summary><p>Low-poly and stylised: simple shapes, flat or simple colours. Send references and I'll match them as closely as that style allows.</p></details>
       <details><summary>How do I get the model into my game?</summary><p>You get an FBX you can bring in with Studio's 3D importer. If you want, I can also put it into a model file with the parts already set up.</p></details>
       <details><summary>Will it lag?</summary><p>I keep the triangle count low and tell you the count for every model.</p></details>
       <details><summary>How do I see it before paying?</summary><p>You get renders from several angles first. The model files come after payment.</p></details>
     </div>
-    <div class="cta"><p>Need models for your game?</p><a class="btn acc" href="#ask" data-topic="Models">Ask about models →</a></div>
+    <div class="cta"><p>Need models for your game?</p><a class="btn acc" href="#ask" data-topic="Models">Ask about models</a></div>
   </div>
 </section>
 
@@ -422,7 +420,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="page" id="p-bugfix">
   <div class="wrap">
     <div class="svc-head">
-      <span class="label">05 · Bug fixes &amp; code review</span>
+      <span class="eyebrow">Bug fixes and code review</span>
       <h1>Something broken? I'll find out why.</h1>
       <p class="lead">I reproduce the bug in a play-test, find the real cause, fix it, then test again so it stays fixed.</p>
     </div>
@@ -440,12 +438,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </ul></div>
       <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Send me the problem and I'll give you a price before I start.</span></div></div>
     </div>
+    <h2 class="faqh">Common questions</h2>
     <div class="faq">
       <details><summary>What should I send you?</summary><p>The place file (or the scripts), what's going wrong, the steps to make it happen, and any error messages from the output.</p></details>
       <details><summary>Do you need my Roblox password or Team Create?</summary><p>No, never. A place file or the scripts is all I need.</p></details>
       <details><summary>What if the bug only happens in my published game?</summary><p>Some things (real DataStores, purchases) only run in a published game. I'll fix what I can see and give you exact steps to test the rest.</p></details>
     </div>
-    <div class="cta"><p>Got a bug?</p><a class="btn acc" href="#ask" data-topic="Bug fix / code review">Ask about a bug →</a></div>
+    <div class="cta"><p>Got a bug?</p><a class="btn acc" href="#ask" data-topic="Bug fix / code review">Ask about a bug</a></div>
   </div>
 </section>
 
@@ -453,7 +452,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="page" id="p-testing">
   <div class="wrap">
     <div class="svc-head">
-      <span class="label">06 · Testing</span>
+      <span class="eyebrow">Testing</span>
       <h1>Find the bugs before your players do.</h1>
       <p class="lead">I play through your game in Studio, try to break it, and give you a clear report of everything that goes wrong.</p>
     </div>
@@ -468,19 +467,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <li>A bug report, most serious first</li>
         <li>Steps to reproduce each bug</li>
         <li>Screenshots or clips where they help</li>
-      </ul>
-      <h3 style="margin-top:28px">Not included</h3><ul class="list no">
+      </ul></div>
+      <div><h3>Not included</h3><ul class="list no">
         <li>Fixing the bugs (see Bug Fixes)</li>
         <li>Tests with large numbers of players</li>
       </ul></div>
       <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Depends on how big your game is and what you want tested.</span></div></div>
     </div>
+    <h2 class="faqh">Common questions</h2>
     <div class="faq">
       <details><summary>What do you need from me?</summary><p>A copy of the place file, and a list of the features you want tested or anything you've seen go wrong.</p></details>
       <details><summary>Will you fix what you find?</summary><p>Testing gives you the report. If you want me to fix the bugs too, I'll quote that separately.</p></details>
       <details><summary>Do you test on real phones?</summary><p>Screen layouts are checked in Studio's device emulator. Ask me first if you need tests on a real phone or console.</p></details>
     </div>
-    <div class="cta"><p>Want your game tested?</p><a class="btn acc" href="#ask" data-topic="Testing">Ask about testing →</a></div>
+    <div class="cta"><p>Want your game tested?</p><a class="btn acc" href="#ask" data-topic="Testing">Ask about testing</a></div>
   </div>
 </section>
 
@@ -488,7 +488,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="page" id="p-support">
   <div class="wrap">
     <div class="svc-head">
-      <span class="label">07 · Support</span>
+      <span class="eyebrow">Support</span>
       <h1>Help after delivery.</h1>
       <p class="lead">Already working with me, or got something from me before? This is where to get help with it.</p>
     </div>
@@ -506,12 +506,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       </ul></div>
       <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>You'll know the price before I start anything.</span></div></div>
     </div>
+    <h2 class="faqh">Common questions</h2>
     <div class="faq">
       <details><summary>I can't get it working in my game. What now?</summary><p>Send me what you tried and any error messages, and I'll walk you through the setup.</p></details>
       <details><summary>Can you keep working on my game long-term?</summary><p>Yes, as a series of paid jobs. Each one gets its own scope and price before I start.</p></details>
       <details><summary>How fast do you reply?</summary><p>Check the status at the top of the page. When I'm offline, I'll reply when I'm back.</p></details>
     </div>
-    <div class="cta"><p>Need help with something I made?</p><a class="btn acc" href="#ask" data-topic="Support">Get support →</a></div>
+    <div class="cta"><p>Need help with something I made?</p><a class="btn acc" href="#ask" data-topic="Support">Get support</a></div>
   </div>
 </section>
 
@@ -519,13 +520,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="page" id="p-ask">
   <div class="wrap">
     <div class="svc-head">
-      <span class="label">08 · Ask</span>
+      <span class="eyebrow">Ask</span>
       <h1>Questions, quotes, anything.</h1>
       <p class="lead">Check the common questions first. If yours isn't there, send it and I'll reply on Discord.</p>
     </div>
     <div class="ask">
       <div>
-        <span class="subh">Common questions</span>
+        <h2>Common questions</h2>
         <div class="faq">
           <details><summary>How do I pay?</summary><p>PayPal (USD) or Robux through a group payout. You pay after you've seen the finished work.</p></details>
           <details><summary>Do I have to pay up front?</summary><p>No. You see a video, screenshots or a test place first. Once your payment is confirmed, I send the files.</p></details>
@@ -537,10 +538,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         </div>
       </div>
       <div class="panel">
-        <span class="label">Send a message</span>
+        <h2>Send a message</h2>
         <form class="qf" id="qf" novalidate>
           <div class="row2">
-            <label>Discord username <small>so I can reply</small><input name="discord" required maxlength="40" autocomplete="off"></label>
+            <label>Your Discord username<input name="discord" required maxlength="40" autocomplete="off" aria-describedby="eDiscord"><span class="ferr" id="eDiscord" hidden>Enter your Discord username.</span></label>
             <label>Topic
               <select name="topic" id="topic">
                 <option>General question</option>
@@ -558,14 +559,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
             <label>Budget <small>optional</small><input name="budget" maxlength="40" placeholder="e.g. USD or Robux"></label>
             <label>Deadline <small>optional</small><input name="deadline" maxlength="40" placeholder="e.g. next Friday"></label>
           </div>
-          <label>Message <textarea name="message" required maxlength="3000" placeholder="What do you need? Links to references help."></textarea></label>
+          <label>Message <textarea name="message" required maxlength="3000" placeholder="What do you need? Links to references help." aria-describedby="eMessage"></textarea><span class="ferr" id="eMessage" hidden>Write a message.</span></label>
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div><button class="btn acc" type="submit" id="qfBtn">Send message →</button></div>
+          <div><button class="btn acc" type="submit" id="qfBtn">Send message</button></div>
           <div class="fmsg" id="fmsg" role="status"></div>
         </form>
         <div class="alt">
-          <a class="handle" id="discordBtn" target="_blank" rel="noopener" hidden>discord <span id="discordName"></span></a>
-          <a class="handle" id="robloxBtn" target="_blank" rel="noopener" hidden>roblox <span id="robloxName"></span></a>
+          <p>Or contact me directly. Clicking Discord also copies my username.</p>
+          <div class="btns">
+            <a class="handle" id="discordBtn" target="_blank" rel="noopener" hidden>Discord <span id="discordName"></span></a>
+            <a class="handle" id="robloxBtn" target="_blank" rel="noopener" hidden>Roblox <span id="robloxName"></span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -574,7 +578,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 </main>
 
-<footer><div class="wrap"><span>© 2026 shimmy.my</span><span>roblox developer · scripting · ui · maps · models · testing</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Shimmy, shimmy.my</span><span>Roblox scripting, UI, maps, models, bug fixes, testing and support</span></div></footer>
 
 <script>
 /* ---- site settings (edited by the owner's status tool) ---- */
@@ -607,18 +611,19 @@ const SITE = {
   }));
 
   /* status */
-  const COM = {open:'open', busy:'busy · waitlist', closed:'closed'};
+  const COM = {open:'Open', busy:'Busy, waitlist', closed:'Closed'};
+  const COM_SHORT = {open:'open', busy:'busy', closed:'closed'};
   function paint(st){
     const online = !!st.online;
     const key = COM[st.commissions] ? st.commissions : 'closed';
     $('dotOnline').className = 'dot' + (online ? ' on' : '');
-    $('txtOnline').textContent = online ? 'online' : 'offline';
+    $('txtOnline').textContent = online ? 'Online' : 'Offline';
     $('dotCom').className = 'dot ' + key;
-    $('txtCom').textContent = key;
-    $('sOnline').textContent = online ? 'yes' : 'no';
-    $('sOnline').className = 'v ' + (online ? 'on' : 'off');
-    $('sCom').textContent = COM[key]; $('sCom').className = 'v ' + key;
-    $('sReply').textContent = online ? 'fast' : 'when back';
+    $('txtCom').textContent = COM_SHORT[key];
+    $('sOnline').textContent = online ? 'Yes' : 'No';
+    $('sOnline').className = 'pill ' + (online ? 'on' : 'off');
+    $('sCom').textContent = COM[key]; $('sCom').className = 'pill ' + key;
+    $('sReply').textContent = online ? 'Fast' : "When I'm back";
     if(st.note){ $('sNote').textContent = st.note; $('sNote').hidden = false; } else $('sNote').hidden = true;
     const d = new Date(st.updated);
     if(st.updated && !isNaN(d)) $('sUpdated').textContent = d.toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
@@ -627,7 +632,7 @@ const SITE = {
     fetch('status.json?t=' + Date.now(), {cache:'no-store'})
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(paint)
-      .catch(() => { $('txtCom').textContent = '?'; $('sCom').textContent = 'unavailable'; });
+      .catch(() => { $('txtCom').textContent = 'unknown'; $('sCom').textContent = 'Unavailable'; $('sUpdated').textContent = 'Could not load'; });
   }
   load(); setInterval(load, 60000);
 
@@ -638,8 +643,8 @@ const SITE = {
     $('discordBtn').onclick = () => {
       const m = $('fmsg');
       (navigator.clipboard ? navigator.clipboard.writeText(SITE.discord) : Promise.reject())
-        .then(() => { m.className = 'fmsg ok'; m.textContent = 'copied "' + SITE.discord + '": add me on Discord'; },
-              () => { m.className = 'fmsg'; m.textContent = 'discord: ' + SITE.discord; });
+        .then(() => { m.className = 'fmsg ok'; m.textContent = 'Copied "' + SITE.discord + '". Add me on Discord.'; },
+              () => { m.className = 'fmsg'; m.textContent = 'Discord: ' + SITE.discord; });
     };
   }
   if(SITE.roblox){
@@ -649,11 +654,17 @@ const SITE = {
 
   /* form */
   const form = $('qf'), msg = $('fmsg'), btn = $('qfBtn');
+  function setErr(el, errId, bad){ el.setAttribute('aria-invalid', bad ? 'true' : 'false'); $(errId).hidden = !bad; }
+  form.discord.addEventListener('input', () => { if(form.discord.value.trim()) setErr(form.discord, 'eDiscord', false); });
+  form.message.addEventListener('input', () => { if(form.message.value.trim()) setErr(form.message, 'eMessage', false); });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const fd = new FormData(form);
-    if(!fd.get('discord').trim() || !fd.get('message').trim()){
-      msg.className = 'fmsg err'; msg.textContent = 'Fill in your Discord username and a message.'; return;
+    const dBad = !String(fd.get('discord')).trim(), mBad = !String(fd.get('message')).trim();
+    setErr(form.discord, 'eDiscord', dBad); setErr(form.message, 'eMessage', mBad);
+    if(dBad || mBad){
+      msg.className = 'fmsg err'; msg.textContent = 'Fill in the highlighted fields.';
+      (dBad ? form.discord : form.message).focus(); return;
     }
     if(!SITE.formEndpoint){
       msg.className = 'fmsg err';
@@ -665,7 +676,7 @@ const SITE = {
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(() => { form.reset(); msg.className = 'fmsg ok'; msg.textContent = 'Sent. I\'ll reply on Discord.'; })
       .catch(() => { msg.className = 'fmsg err'; msg.textContent = 'That didn\'t send. Try again' + (SITE.discord ? ' or message me on Discord: ' + SITE.discord : '') + '.'; })
-      .finally(() => { btn.disabled = false; btn.textContent = 'Send message →'; });
+      .finally(() => { btn.disabled = false; btn.textContent = 'Send message'; });
   });
 })();
 </script>
