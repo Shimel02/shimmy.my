@@ -176,6 +176,9 @@ textarea{min-height:150px;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fmsg{min-height:24px;font-size:15px}
 .fmsg.ok{color:var(--acc)} .fmsg.err{color:var(--bad)}
+.pnote{margin:8px 0 20px;color:var(--muted)}
+.pfine{margin:4px 0 0;font-size:14px;color:var(--dim)}
+@media(min-width:960px){.ask .panel{position:sticky;top:130px;align-self:start}}
 .alt{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .alt p{margin:0 0 10px;font-size:15px;color:var(--muted)}
 .alt .btns{gap:10px}
@@ -523,7 +526,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Can you set up game passes and developer products?</summary><p>Yes. You create the passes or products on Roblox and send me the IDs, and I write and test the purchase code.</p></details>
       <details><summary>Do you make combat systems?</summary><p>Simple combat (tools, damage, hit checks), yes. For advanced fighting-game combat, ask me first with details.</p></details>
     </div>
-    <div class="cta"><p>Need a system built?</p><a class="btn acc" href="#ask" data-topic="Scripting / systems">Ask about scripting</a></div>
+    <div class="cta"><p>Need a system built?</p><a class="btn acc" href="#ask">Ask about scripting</a></div>
   </div>
 </section>
 
@@ -636,7 +639,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Does it work on mobile?</summary><p>Yes, I lay out every screen for phone as well as PC. Final tap-testing on a real phone is done by you or your testers.</p></details>
       <details><summary>Can you make just the UI, without scripts?</summary><p>Yes. I can deliver the ScreenGui on its own, or wired to your systems.</p></details>
     </div>
-    <div class="cta"><p>Need UI for your game?</p><a class="btn acc" href="#ask" data-topic="UI">Ask about UI</a></div>
+    <div class="cta"><p>Need UI for your game?</p><a class="btn acc" href="#ask">Ask about UI</a></div>
   </div>
 </section>
 
@@ -752,7 +755,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Will it lag on mobile?</summary><p>I build from anchored parts and keep the part count down, and you get a part-count report with every build.</p></details>
       <details><summary>How do I see it before paying?</summary><p>You get a video fly-through and screenshots. If you need to walk around it, I can set up a private test place.</p></details>
     </div>
-    <div class="cta"><p>Need a map?</p><a class="btn acc" href="#ask" data-topic="Maps &amp; builds">Ask about a map</a></div>
+    <div class="cta"><p>Need a map?</p><a class="btn acc" href="#ask">Ask about a map</a></div>
   </div>
 </section>
 
@@ -1408,7 +1411,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Will it lag?</summary><p>I keep the triangle count low and tell you the count for every model.</p></details>
       <details><summary>How do I see it before paying?</summary><p>You get renders from several angles first. The model files come after payment.</p></details>
     </div>
-    <div class="cta"><p>Need models for your game?</p><a class="btn acc" href="#ask" data-topic="Models">Ask about models</a></div>
+    <div class="cta"><p>Need models for your game?</p><a class="btn acc" href="#ask">Ask about models</a></div>
   </div>
 </section>
 
@@ -1440,7 +1443,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Do you need my Roblox password or Team Create?</summary><p>No, never. A place file or the scripts is all I need.</p></details>
       <details><summary>What if the bug only happens in my published game?</summary><p>Some things (real DataStores, purchases) only run in a published game. I'll fix what I can see and give you exact steps to test the rest.</p></details>
     </div>
-    <div class="cta"><p>Got a bug?</p><a class="btn acc" href="#ask" data-topic="Bug fix / code review">Ask about a bug</a></div>
+    <div class="cta"><p>Got a bug?</p><a class="btn acc" href="#ask">Ask about a bug</a></div>
   </div>
 </section>
 
@@ -1476,7 +1479,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Will you fix what you find?</summary><p>Testing gives you the report. If you want me to fix the bugs too, I'll quote that separately.</p></details>
       <details><summary>Do you test on real phones?</summary><p>Screen layouts are checked in Studio's device emulator. Ask me first if you need tests on a real phone or console.</p></details>
     </div>
-    <div class="cta"><p>Want your game tested?</p><a class="btn acc" href="#ask" data-topic="Testing">Ask about testing</a></div>
+    <div class="cta"><p>Want your game tested?</p><a class="btn acc" href="#ask">Ask about testing</a></div>
   </div>
 </section>
 
@@ -1496,7 +1499,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <li>New features as your game grows</li>
       </ul></div>
       <div><h3>How to get help</h3><ul class="list">
-        <li>Send a message on the Ask tab with the topic "Support"</li>
+        <li>Message me on Discord (the button is on the Ask tab)</li>
         <li>Say which project it's about and what's happening</li>
         <li>Add screenshots or error messages from the output</li>
       </ul></div>
@@ -1508,7 +1511,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Can you keep working on my game long-term?</summary><p>Yes, as a series of paid jobs. Each one gets its own scope and price before I start.</p></details>
       <details><summary>How fast do you reply?</summary><p>Check the status at the top of the page. When I'm offline, I'll reply when I'm back.</p></details>
     </div>
-    <div class="cta"><p>Need help with something I made?</p><a class="btn acc" href="#ask" data-topic="Support">Get support</a></div>
+    <div class="cta"><p>Need help with something I made?</p><a class="btn acc" href="#ask">Get support</a></div>
   </div>
 </section>
 
@@ -1518,7 +1521,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="svc-head">
       <span class="eyebrow">Ask</span>
       <h1>Questions, quotes, anything.</h1>
-      <p class="lead">Check the common questions first. If yours isn't there, send it and I'll reply on Discord.</p>
+      <p class="lead">Check the common questions first. If yours isn't there, message me on Discord.</p>
     </div>
     <div class="ask">
       <div>
@@ -1534,39 +1537,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         </div>
       </div>
       <div class="panel">
-        <h2>Send a message</h2>
-        <form class="qf" id="qf" novalidate>
-          <div class="row2">
-            <label>Your Discord username<input name="discord" required maxlength="40" autocomplete="off" aria-describedby="eDiscord"><span class="ferr" id="eDiscord" hidden>Enter your Discord username.</span></label>
-            <label>Topic
-              <select name="topic" id="topic">
-                <option>General question</option>
-                <option>Scripting / systems</option>
-                <option>UI</option>
-                <option>Maps &amp; builds</option>
-                <option>Models</option>
-                <option>Bug fix / code review</option>
-                <option>Testing</option>
-                <option>Support</option>
-              </select>
-            </label>
-          </div>
-          <div class="row2">
-            <label>Budget <small>optional</small><input name="budget" maxlength="40" placeholder="e.g. USD or Robux"></label>
-            <label>Deadline <small>optional</small><input name="deadline" maxlength="40" placeholder="e.g. next Friday"></label>
-          </div>
-          <label>Message <textarea name="message" required maxlength="3000" placeholder="What do you need? Links to references help." aria-describedby="eMessage"></textarea><span class="ferr" id="eMessage" hidden>Write a message.</span></label>
-          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div><button class="btn acc" type="submit" id="qfBtn">Send message</button></div>
-          <div class="fmsg" id="fmsg" role="status"></div>
-        </form>
-        <div class="alt">
-          <p>Or contact me directly. Clicking Discord also copies my username.</p>
-          <div class="btns">
-            <a class="handle" id="discordBtn" target="_blank" rel="noopener" hidden>Discord <span id="discordName"></span></a>
-            <a class="handle" id="robloxBtn" target="_blank" rel="noopener" hidden>Roblox <span id="robloxName"></span></a>
-          </div>
+        <h2>Message me</h2>
+        <p class="pnote">Discord is the way to reach me. Add me and send your question, with what you need, a deadline and a budget if you have one.</p>
+        <div class="btns">
+          <a class="btn acc" id="discordBtn" target="_blank" rel="noopener" hidden>Add me on Discord</a>
+          <a class="btn" id="robloxBtn" target="_blank" rel="noopener" hidden>Roblox profile</a>
         </div>
+        <p class="fmsg" id="fmsg" role="status"></p>
+        <p class="pfine">The Discord button also copies my username, so you can paste it into Add Friend.</p>
       </div>
     </div>
   </div>
@@ -1583,7 +1561,7 @@ const SITE = {
   discord: "_shimel",   // Discord username shown on the Ask tab ("" = hidden)
   discordId: "492039988020772869", // Discord user ID for the profile link
   roblox: "Shimel_def", // Roblox username
-  formEndpoint: ""      // Formspree endpoint, e.g. https://formspree.io/f/xxxxxx ("" = form shows Discord fallback)
+  robloxId: "652025162" // Roblox user ID for the profile link
 };
 
 (function(){
@@ -1626,9 +1604,6 @@ const SITE = {
     $('lbClose').addEventListener('click', () => lb.close());
     lb.addEventListener('close', () => { $('lbImg').removeAttribute('src'); });
   }
-  document.querySelectorAll('a[data-topic]').forEach(a => a.addEventListener('click', () => {
-    const sel = $('topic'); [...sel.options].forEach(o => { if(o.text === a.dataset.topic) sel.value = o.value; });
-  }));
 
   /* status */
   const COM = {open:'Open', busy:'Busy, waitlist', closed:'Closed'};
@@ -1656,7 +1631,7 @@ const SITE = {
 
   /* contact handles */
   if(SITE.discord){
-    $('discordName').textContent = SITE.discord; $('discordBtn').hidden = false;
+    $('discordBtn').textContent = 'Add ' + SITE.discord + ' on Discord'; $('discordBtn').hidden = false;
     if(SITE.discordId) $('discordBtn').href = 'https://discord.com/users/' + SITE.discordId;
     $('discordBtn').onclick = () => {
       const m = $('fmsg');
@@ -1666,36 +1641,11 @@ const SITE = {
     };
   }
   if(SITE.roblox){
-    $('robloxName').textContent = SITE.roblox; $('robloxBtn').hidden = false;
-    $('robloxBtn').href = 'https://www.roblox.com/search/users?keyword=' + encodeURIComponent(SITE.roblox);
+    $('robloxBtn').hidden = false;
+    $('robloxBtn').href = SITE.robloxId ? 'https://www.roblox.com/users/' + SITE.robloxId + '/profile'
+                                        : 'https://www.roblox.com/search/users?keyword=' + encodeURIComponent(SITE.roblox);
   }
 
-  /* form */
-  const form = $('qf'), msg = $('fmsg'), btn = $('qfBtn');
-  function setErr(el, errId, bad){ el.setAttribute('aria-invalid', bad ? 'true' : 'false'); $(errId).hidden = !bad; }
-  form.discord.addEventListener('input', () => { if(form.discord.value.trim()) setErr(form.discord, 'eDiscord', false); });
-  form.message.addEventListener('input', () => { if(form.message.value.trim()) setErr(form.message, 'eMessage', false); });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const fd = new FormData(form);
-    const dBad = !String(fd.get('discord')).trim(), mBad = !String(fd.get('message')).trim();
-    setErr(form.discord, 'eDiscord', dBad); setErr(form.message, 'eMessage', mBad);
-    if(dBad || mBad){
-      msg.className = 'fmsg err'; msg.textContent = 'Fill in the highlighted fields.';
-      (dBad ? form.discord : form.message).focus(); return;
-    }
-    if(!SITE.formEndpoint){
-      msg.className = 'fmsg err';
-      msg.textContent = SITE.discord ? 'The form is offline right now. Message me on Discord: ' + SITE.discord : 'The form is offline right now. Please try again later.';
-      return;
-    }
-    btn.disabled = true; btn.textContent = 'Sending…'; msg.className = 'fmsg'; msg.textContent = '';
-    fetch(SITE.formEndpoint, {method:'POST', body:fd, headers:{'Accept':'application/json'}})
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(() => { form.reset(); msg.className = 'fmsg ok'; msg.textContent = 'Sent. I\'ll reply on Discord.'; })
-      .catch(() => { msg.className = 'fmsg err'; msg.textContent = 'That didn\'t send. Try again' + (SITE.discord ? ' or message me on Discord: ' + SITE.discord : '') + '.'; })
-      .finally(() => { btn.disabled = false; btn.textContent = 'Send message'; });
-  });
 })();
 </script>
 </body>
