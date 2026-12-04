@@ -222,6 +222,9 @@ dialog.lb::backdrop{background:rgba(29,28,26,.72)}
 .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px}
 .lb-bar p{margin:0;font-size:15px;color:var(--muted)}
 .lb-bar button{min-height:40px;padding:6px 14px;border:1px solid var(--line2);border-radius:6px;background:#fff;cursor:pointer;font-weight:600}
+.clip{display:block;width:100%;height:auto;border-radius:8px;background:#111;margin-top:4px}
+.shown{margin:28px 0 12px;font:600 20px var(--serif)}
+@media(min-width:700px){.list.cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
 /* packs:end */
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--dim)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
@@ -328,6 +331,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <h1>The code that makes your game run.</h1>
       <p class="lead">Server-authoritative Luau: the server owns every coin, item and stat, so exploiters can't just give themselves money.</p>
     </div>
+  <!-- SCRIPTING-EXAMPLES:START -->
+  <section class="packs" aria-labelledby="scrExH">
+    <h2 id="scrExH">Examples</h2>
+    <p class="lead">Recordings from Studio play-tests. Open a folder to watch.</p>
+    <div class="folders">
+      <a class="folder" href="#scripting/movement">
+        <span class="fimg"><img src="scripting/movement/poster-sm.jpg" alt="" width="720" height="392" loading="lazy" decoding="async"></span>
+        <span class="fnum">Folder 1</span><span class="fname">Simple movement</span>
+        <span class="fstat">Video, 1 min 17 s</span>
+      </a>
+    </div>
+    <div class="pack" data-pack="movement" hidden>
+      <a class="back" href="#scripting">← All examples</a>
+      <h3 class="pname"><span>Folder 1</span>Simple movement</h3>
+      <p class="pmeta">A movement test course, recorded in a Studio play-test.</p>
+      <video class="clip" controls preload="metadata" playsinline poster="scripting/movement/poster.jpg" width="1280" height="698">
+        <source src="scripting/movement/simple-movement.mp4" type="video/mp4">
+        <a href="scripting/movement/simple-movement.mp4">Download the video (MP4)</a>
+      </video>
+      <h4 class="shown">Shown in the clip</h4>
+      <ul class="list cols">
+        <li>Sprint (hold Shift)</li>
+        <li>Double jump (press Space twice)</li>
+        <li>Dash (press Q)</li>
+        <li>Crouch (hold C)</li>
+        <li>Jump pads and speed pads</li>
+        <li>Kill bricks: red kills, orange hurts</li>
+        <li>Checkpoints</li>
+        <li>Teleporters</li>
+        <li>Spinner bar to jump over</li>
+        <li>Platforms that vanish after you cross</li>
+      </ul>
+    </div>
+  </section>
+<!-- SCRIPTING-EXAMPLES:END -->
     <div class="spec">
       <div><h3>Includes</h3><ul class="list">
         <li>Currencies, shops, upgrades, rebirth, quests, daily rewards</li>
@@ -1261,11 +1299,12 @@ const SITE = {
       if(on){ a.setAttribute('aria-current','page'); a.scrollIntoView({block:'nearest', inline:'nearest'}); }
       else a.removeAttribute('aria-current');
     });
-    /* model packs: #models/<n> opens one folder */
-    const pack = tab === 'models' && sub ? document.querySelector('.pack[data-pack="' + CSS.escape(sub) + '"]') : null;
-    document.querySelectorAll('.pack').forEach(p => p.hidden = p !== pack);
-    if($('folders')) $('folders').hidden = !!pack;
-    if(tab === 'models' && (pack || lastTab === 'models')) $('packs').scrollIntoView();
+    /* folders: #<tab>/<id> opens one folder in that tab */
+    const sec = $('p-' + tab), packs = sec.querySelector('.packs');
+    const pack = sub && packs ? packs.querySelector('.pack[data-pack="' + CSS.escape(sub) + '"]') : null;
+    document.querySelectorAll('.pack').forEach(p => { p.hidden = p !== pack; if(p !== pack) p.querySelectorAll('video').forEach(v => v.pause()); });
+    document.querySelectorAll('.folders').forEach(f => f.hidden = !!pack && f.parentElement === packs);
+    if(packs && (pack || lastTab === tab)) packs.scrollIntoView();
     else window.scrollTo(0,0);
     lastTab = tab;
   }
