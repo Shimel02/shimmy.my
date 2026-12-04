@@ -92,7 +92,6 @@ p.lead{font-size:clamp(17px,1.8vw,19px);color:var(--muted);max-width:36em;margin
 .pill.on,.pill.open{background:var(--acc-soft);color:var(--acc)}
 .pill.busy{background:var(--busy-soft);color:var(--busy)}
 .pill.closed{background:var(--bad-soft);color:var(--bad)}
-.avail .upd{font-weight:400;color:var(--muted);font-size:15px}
 .avail .note{margin:16px 0 0;padding:12px 14px;background:var(--sunk);border-radius:6px;font-size:15px}
 .avail .btn{width:100%;margin-top:20px}
 
@@ -237,7 +236,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
           <dt>Online now</dt><dd><span class="pill" id="sOnline">No</span></dd>
           <dt>Commissions</dt><dd><span class="pill" id="sCom">…</span></dd>
           <dt>Replies</dt><dd id="sReply">When I'm back</dd>
-          <dt>Last updated</dt><dd class="upd" id="sUpdated">Not loaded yet</dd>
         </dl>
         <p class="note" id="sNote" hidden></p>
         <a class="btn acc" href="#ask">Send a question</a>
@@ -625,14 +623,12 @@ const SITE = {
     $('sCom').textContent = COM[key]; $('sCom').className = 'pill ' + key;
     $('sReply').textContent = online ? 'Fast' : "When I'm back";
     if(st.note){ $('sNote').textContent = st.note; $('sNote').hidden = false; } else $('sNote').hidden = true;
-    const d = new Date(st.updated);
-    if(st.updated && !isNaN(d)) $('sUpdated').textContent = d.toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
   }
   function load(){
     fetch('status.json?t=' + Date.now(), {cache:'no-store'})
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(paint)
-      .catch(() => { $('txtCom').textContent = 'unknown'; $('sCom').textContent = 'Unavailable'; $('sUpdated').textContent = 'Could not load'; });
+      .catch(() => { $('txtCom').textContent = 'unknown'; $('sCom').textContent = 'Unavailable'; });
   }
   load(); setInterval(load, 60000);
 
