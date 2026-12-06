@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shimmy · Roblox Developer</title>
-<meta name="description" content="Roblox scripting, game UI, maps and 3D models. Every job quoted up front; you see the finished work before you pay.">
+<meta name="description" content="Roblox maps, 3D models and animations. Every job quoted up front; you see the finished work before you pay.">
 <meta property="og:title" content="Shimmy · Roblox Developer">
-<meta property="og:description" content="Roblox scripting, game UI, maps and 3D models.">
+<meta property="og:description" content="Roblox maps, 3D models and animations.">
 <meta property="og:url" content="https://shimmy.my/">
 <meta name="theme-color" content="#f6f4ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5e45'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23ffffff'%3Es%3C/text%3E%3C/svg%3E">
@@ -248,10 +248,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     </div>
     <nav class="tabs" aria-label="Pages">
       <a href="#home" data-tab="home">Home</a>
-      <a href="#scripting" data-tab="scripting">Scripting</a>
-      <a href="#ui" data-tab="ui">UI</a>
       <a href="#maps" data-tab="maps">Maps</a>
       <a href="#models" data-tab="models">Models</a>
+      <a href="#animations" data-tab="animations">Animations</a>
       <a href="#ask" data-tab="ask">Ask</a>
     </nav>
   </div>
@@ -265,11 +264,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="hero hero-grid">
       <div>
         <span class="eyebrow">Roblox developer for hire</span>
-        <h1>Roblox scripting, UI, maps and models, tested before you pay.</h1>
-        <p class="lead">I'm Shimmy. I build gameplay systems, game UI, maps and low-poly models. Every job gets a fixed quote first, and you see the finished work before any money changes hands.</p>
+        <h1>Roblox maps, models and animations, tested before you pay.</h1>
+        <p class="lead">I'm Shimmy. I build maps, low-poly models and character animations. Every job gets a fixed quote first, and you see the finished work before any money changes hands.</p>
         <div class="btns">
           <a class="btn acc" href="#ask">Ask for a quote</a>
-          <a class="btn" href="#scripting">See the services</a>
+          <a class="btn" href="#maps">See the services</a>
         </div>
       </div>
       <aside class="avail" aria-labelledby="availH" aria-live="polite">
@@ -289,23 +288,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <h2 class="sec">What I can do for your game</h2>
       <p class="lead">Each service has its own page with what's included, what you get and common questions.</p>
       <nav class="index" aria-label="Services">
-        <a class="row" href="#scripting"><h3>Scripting and systems</h3><p>Currencies, shops, saving, game passes, quests, survival stats.</p><span class="arr" aria-hidden="true">→</span></a>
-        <a class="row" href="#ui"><h3>Game UI</h3><p>Shops, HUDs and menus laid out for PC, phone and console.</p><span class="arr" aria-hidden="true">→</span></a>
         <a class="row" href="#maps"><h3>Maps and builds</h3><p>Stylised lobbies and simulator zones with a low part count.</p><span class="arr" aria-hidden="true">→</span></a>
         <a class="row" href="#models"><h3>Models</h3><p>Low-poly props, weapons and environment pieces made in Blender.</p><span class="arr" aria-hidden="true">→</span></a>
+        <a class="row" href="#animations"><h3>Animations</h3><p>Idles, walks, runs, attacks and emotes for R6 and R15 characters.</p><span class="arr" aria-hidden="true">→</span></a>
       </nav>
     </div>
 
-    <div class="blk">
-      <h2 class="sec">Checks before delivery</h2>
-      <p class="lead">Every project goes through these before you see it.</p>
-      <dl class="checks">
-        <div><dt>Formatted and linted</dt><dd>Code is formatted with <code>StyLua</code> and linted with <code>Selene</code>.</dd></div>
-        <div><dt>Strictly typed</dt><dd>Luau in strict mode, checked with <code>luau-lsp</code>, so type errors show up before play-testing.</dd></div>
-        <div><dt>Unit-tested</dt><dd>Game logic in ModuleScripts gets automated tests.</dd></div>
-        <div><dt>Play-tested</dt><dd>Every feature is tested in Studio. Bugs get fixed, then tested again.</dd></div>
-      </dl>
-    </div>
 
     <div class="blk">
       <h2 class="sec">You see it before you pay</h2>
@@ -317,323 +305,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <li><b>Pay and deliver</b><span>Once payment is confirmed, you get the files.</span></li>
       </ol>
     </div>
-  </div>
-</section>
-
-<!-- ================= SCRIPTING ================= -->
-<section class="page" id="p-scripting">
-  <div class="wrap">
-    <div class="svc-head">
-      <span class="eyebrow">Scripting and systems</span>
-      <h1>The code that makes your game run.</h1>
-      <p class="lead">Server-authoritative Luau: the server owns every coin, item and stat, so exploiters can't just give themselves money.</p>
-    </div>
-  <!-- SCRIPTING-EXAMPLES:START -->
-  <section class="packs" aria-labelledby="scrExH">
-    <h2 id="scrExH">Examples</h2>
-    <p class="lead">Recordings and screenshots from Studio play-tests. Open a folder to see more.</p>
-    <div class="folders">
-      <a class="folder" href="#scripting/movement">
-        <span class="fimg"><img src="scripting/movement/poster-sm.jpg" alt="" width="720" height="392" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 1</span><span class="fname">Simple movement</span>
-        <span class="fstat">Video, 1 min 17 s</span>
-      </a>
-      <!-- PORTFOLIO-FOLDERS:START -->
-      <a class="folder" href="#scripting/petsim">
-        <span class="fimg"><img src="scripting/petsim/01_overview-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 2</span><span class="fname">Pet sim zone</span>
-        <span class="fstat">6 screenshots</span>
-      </a>
-      <a class="folder" href="#scripting/vfx">
-        <span class="fimg"><img src="scripting/vfx/02_fireball-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 3</span><span class="fname">Ability effects</span>
-        <span class="fstat">8 screenshots</span>
-      </a>
-      <a class="folder" href="#scripting/enemy-ai">
-        <span class="fimg"><img src="scripting/enemy-ai/02_fight_telegraphs-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 4</span><span class="fname">Enemy AI</span>
-        <span class="fstat">5 screenshots</span>
-      </a>
-      <a class="folder" href="#scripting/trading">
-        <span class="fimg"><img src="scripting/trading/01_inventory-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 5</span><span class="fname">Inventory and trading</span>
-        <span class="fstat">4 screenshots</span>
-      </a>
-      <a class="folder" href="#scripting/obby">
-        <span class="fimg"><img src="scripting/obby/02_run_hud-sm.jpg" alt="" width="720" height="338" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 6</span><span class="fname">Obby with timer and leaderboard</span>
-        <span class="fstat">4 screenshots</span>
-      </a>
-      <!-- PORTFOLIO-FOLDERS:END -->
-    </div>
-    <div class="pack" data-pack="movement" hidden>
-      <a class="back" href="#scripting">← All examples</a>
-      <h3 class="pname"><span>Folder 1</span>Simple movement</h3>
-      <p class="pmeta">A movement test course, recorded in a Studio play-test.</p>
-      <video class="clip" controls preload="metadata" playsinline poster="scripting/movement/poster.jpg" width="1280" height="698">
-        <source src="scripting/movement/simple-movement.mp4" type="video/mp4">
-        <a href="scripting/movement/simple-movement.mp4">Download the video (MP4)</a>
-      </video>
-      <h4 class="shown">Shown in the clip</h4>
-      <ul class="list cols">
-        <li>Sprint (hold Shift)</li>
-        <li>Double jump (press Space twice)</li>
-        <li>Dash (press Q)</li>
-        <li>Crouch (hold C)</li>
-        <li>Jump pads and speed pads</li>
-        <li>Kill bricks: red kills, orange hurts</li>
-        <li>Checkpoints</li>
-        <li>Teleporters</li>
-        <li>Spinner bar to jump over</li>
-        <li>Platforms that vanish after you cross</li>
-      </ul>
-    </div>
-    <!-- PORTFOLIO-PACKS:START -->
-    <div class="pack" data-pack="petsim" hidden>
-      <a class="back" href="#scripting">← All examples</a>
-      <h3 class="pname"><span>Folder 2</span>Pet sim zone</h3>
-      <p class="pmeta">A pet-simulator slice: things to break for coins, egg hatching, pets that follow you and farm, and a paid gate to a second island. Built from parts, tested in a Studio play-test.</p>
-      <div class="scenes">
-        <figure><a class="zoom" href="scripting/petsim/01_overview.jpg" data-cap="Pet sim zone: Starter island"><img src="scripting/petsim/01_overview-sm.jpg" alt="Starter island" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Starter island</figcaption></figure>
-        <figure><a class="zoom" href="scripting/petsim/02_pets_attacking.jpg" data-cap="Pet sim zone: Pets attacking a chest"><img src="scripting/petsim/02_pets_attacking-sm.jpg" alt="Pets attacking a chest" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Pets attacking a chest</figcaption></figure>
-        <figure><a class="zoom" href="scripting/petsim/03_egg_hatch.jpg" data-cap="Pet sim zone: Egg hatch screen"><img src="scripting/petsim/03_egg_hatch-sm.jpg" alt="Egg hatch screen" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Egg hatch screen</figcaption></figure>
-        <figure><a class="zoom" href="scripting/petsim/04_gate_zone2.jpg" data-cap="Pet sim zone: Gate to zone 2"><img src="scripting/petsim/04_gate_zone2-sm.jpg" alt="Gate to zone 2" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Gate to zone 2</figcaption></figure>
-        <figure><a class="zoom" href="scripting/petsim/05_egg_stand.jpg" data-cap="Pet sim zone: Egg stand"><img src="scripting/petsim/05_egg_stand-sm.jpg" alt="Egg stand" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Egg stand</figcaption></figure>
-        <figure><a class="zoom" href="scripting/petsim/06_zone2.jpg" data-cap="Pet sim zone: Zone 2 island"><img src="scripting/petsim/06_zone2-sm.jpg" alt="Zone 2 island" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Zone 2 island</figcaption></figure>
-      </div>
-      <h4 class="shown">What it does</h4>
-      <ul class="list cols">
-        <li>Breakable coin piles, crates and chests with health bars</li>
-        <li>Coins fly into the counter when something breaks</li>
-        <li>Egg hatching with weighted rarities and a hatch animation</li>
-        <li>Pets follow you in formation and attack nearby breakables</li>
-        <li>Paid gate that opens only for the player who bought it</li>
-        <li>Server checks every click, purchase and hatch</li>
-      </ul>
-    </div>
-    <div class="pack" data-pack="vfx" hidden>
-      <a class="back" href="#scripting">← All examples</a>
-      <h3 class="pname"><span>Folder 3</span>Ability effects</h3>
-      <p class="pmeta">6 ability effects made only from parts, trails, particles and lights, with no uploaded assets. Each one is a module you call with play(from, to). The demo has an ability bar, server-checked damage and training dummies.</p>
-      <div class="scenes">
-        <figure><a class="zoom" href="scripting/vfx/02_fireball.jpg" data-cap="Ability effects: Fireball explosion"><img src="scripting/vfx/02_fireball-sm.jpg" alt="Fireball explosion" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Fireball explosion</figcaption></figure>
-        <figure><a class="zoom" href="scripting/vfx/03_lightning.jpg" data-cap="Ability effects: Lightning strike"><img src="scripting/vfx/03_lightning-sm.jpg" alt="Lightning strike" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Lightning strike</figcaption></figure>
-        <figure><a class="zoom" href="scripting/vfx/04_ice_spikes.jpg" data-cap="Ability effects: Ice spike burst"><img src="scripting/vfx/04_ice_spikes-sm.jpg" alt="Ice spike burst" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Ice spike burst</figcaption></figure>
-        <figure><a class="zoom" href="scripting/vfx/05_heal_aura.jpg" data-cap="Ability effects: Heal aura"><img src="scripting/vfx/05_heal_aura-sm.jpg" alt="Heal aura" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Heal aura</figcaption></figure>
-        <figure><a class="zoom" href="scripting/vfx/06_twin_slash.jpg" data-cap="Ability effects: Twin slash"><img src="scripting/vfx/06_twin_slash-sm.jpg" alt="Twin slash" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Twin slash</figcaption></figure>
-        <figure><a class="zoom" href="scripting/vfx/07_shock_dash.jpg" data-cap="Ability effects: Shock dash"><img src="scripting/vfx/07_shock_dash-sm.jpg" alt="Shock dash" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Shock dash</figcaption></figure>
-        <figure><a class="zoom" href="scripting/vfx/01_overview.jpg" data-cap="Ability effects: Demo arena"><img src="scripting/vfx/01_overview-sm.jpg" alt="Demo arena" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Demo arena</figcaption></figure>
-        <figure><a class="zoom" href="scripting/vfx/08_dummy_down.jpg" data-cap="Ability effects: Dummy knocked down"><img src="scripting/vfx/08_dummy_down-sm.jpg" alt="Dummy knocked down" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Dummy knocked down</figcaption></figure>
-      </div>
-      <h4 class="shown">What it does</h4>
-      <ul class="list cols">
-        <li>Fireball, Lightning, Ice Spikes, Heal Aura, Twin Slash, Shock Dash</li>
-        <li>Ability bar on keys 1-6 with cooldown timers</li>
-        <li>Server checks cooldowns and range before any damage</li>
-        <li>Camera shake, light flashes and floating damage numbers</li>
-        <li>Dummies fall over at 0 HP and stand back up</li>
-      </ul>
-    </div>
-    <div class="pack" data-pack="enemy-ai" hidden>
-      <a class="back" href="#scripting">← All examples</a>
-      <h3 class="pname"><span>Folder 4</span>Enemy AI</h3>
-      <p class="pmeta">Enemies that patrol, spot you, chase you around walls, warn before they attack, and walk home when they lose you. Three enemy types and a sword to fight them with.</p>
-      <div class="scenes">
-        <figure><a class="zoom" href="scripting/enemy-ai/02_fight_telegraphs.jpg" data-cap="Enemy AI: Grunt winding up, thrower&#x27;s landing marker"><img src="scripting/enemy-ai/02_fight_telegraphs-sm.jpg" alt="Grunt winding up, thrower&#x27;s landing marker" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Grunt winding up, thrower&#x27;s landing marker</figcaption></figure>
-        <figure><a class="zoom" href="scripting/enemy-ai/04_grunt_windup.jpg" data-cap="Enemy AI: Grunt raising its club"><img src="scripting/enemy-ai/04_grunt_windup-sm.jpg" alt="Grunt raising its club" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Grunt raising its club</figcaption></figure>
-        <figure><a class="zoom" href="scripting/enemy-ai/03_thrower_marker.jpg" data-cap="Enemy AI: Thrower aiming at the player"><img src="scripting/enemy-ai/03_thrower_marker-sm.jpg" alt="Thrower aiming at the player" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Thrower aiming at the player</figcaption></figure>
-        <figure><a class="zoom" href="scripting/enemy-ai/05_enemy_types.jpg" data-cap="Enemy AI: Grunt, Runner and Thrower"><img src="scripting/enemy-ai/05_enemy_types-sm.jpg" alt="Grunt, Runner and Thrower" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Grunt, Runner and Thrower</figcaption></figure>
-        <figure><a class="zoom" href="scripting/enemy-ai/01_arena.jpg" data-cap="Enemy AI: Test arena"><img src="scripting/enemy-ai/01_arena-sm.jpg" alt="Test arena" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Test arena</figcaption></figure>
-      </div>
-      <h4 class="shown">What it does</h4>
-      <ul class="list cols">
-        <li>Idle, patrol, chase, attack and return states</li>
-        <li>Pathfinding around walls, line-of-sight checks</li>
-        <li>Attacks are telegraphed so players can dodge</li>
-        <li>Melee grunt, fast runner, ranged thrower</li>
-        <li>Health bars, death and respawn</li>
-        <li>Procedural walk and attack animation, no animation assets</li>
-      </ul>
-    </div>
-    <div class="pack" data-pack="trading" hidden>
-      <a class="back" href="#scripting">← All examples</a>
-      <h3 class="pname"><span>Folder 5</span>Inventory and trading</h3>
-      <p class="pmeta">An inventory screen and a safe trading system. The server owns every item, so trades can&#x27;t be faked or swapped at the last second.</p>
-      <div class="scenes">
-        <figure><a class="zoom" href="scripting/trading/01_inventory.jpg" data-cap="Inventory and trading: Inventory"><img src="scripting/trading/01_inventory-sm.jpg" alt="Inventory" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Inventory</figcaption></figure>
-        <figure><a class="zoom" href="scripting/trading/02_trade_offer.jpg" data-cap="Inventory and trading: Trade window"><img src="scripting/trading/02_trade_offer-sm.jpg" alt="Trade window" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Trade window</figcaption></figure>
-        <figure><a class="zoom" href="scripting/trading/03_trade_countdown.jpg" data-cap="Inventory and trading: Both accepted, countdown"><img src="scripting/trading/03_trade_countdown-sm.jpg" alt="Both accepted, countdown" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Both accepted, countdown</figcaption></figure>
-        <figure><a class="zoom" href="scripting/trading/04_plaza.jpg" data-cap="Inventory and trading: Trading plaza"><img src="scripting/trading/04_plaza-sm.jpg" alt="Trading plaza" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Trading plaza</figcaption></figure>
-      </div>
-      <h4 class="shown">What it does</h4>
-      <ul class="list cols">
-        <li>Item grid with tabs, search and sorting</li>
-        <li>Equip, lock and NEW badges</li>
-        <li>Both players accept, then a 3-second countdown</li>
-        <li>Any change to an offer resets both accepts</li>
-        <li>Locked or missing items are refused by the server</li>
-        <li>Merchant bot to trade with</li>
-      </ul>
-    </div>
-    <div class="pack" data-pack="obby" hidden>
-      <a class="back" href="#scripting">← All examples</a>
-      <h3 class="pname"><span>Folder 6</span>Obby with timer and leaderboard</h3>
-      <p class="pmeta">A 5-section obby with checkpoints, a speedrun timer measured on the server, personal bests and a top-10 board. Obstacles are tagged parts, so new ones need no code.</p>
-      <div class="scenes">
-        <figure><a class="zoom" href="scripting/obby/02_run_hud.jpg" data-cap="Obby with timer and leaderboard: Run timer and progress"><img src="scripting/obby/02_run_hud-sm.jpg" alt="Run timer and progress" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Run timer and progress</figcaption></figure>
-        <figure><a class="zoom" href="scripting/obby/03_finish.jpg" data-cap="Obby with timer and leaderboard: Finish screen"><img src="scripting/obby/03_finish-sm.jpg" alt="Finish screen" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Finish screen</figcaption></figure>
-        <figure><a class="zoom" href="scripting/obby/04_leaderboard.jpg" data-cap="Obby with timer and leaderboard: Leaderboard wall"><img src="scripting/obby/04_leaderboard-sm.jpg" alt="Leaderboard wall" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>Leaderboard wall</figcaption></figure>
-        <figure><a class="zoom" href="scripting/obby/01_course.jpg" data-cap="Obby with timer and leaderboard: The course"><img src="scripting/obby/01_course-sm.jpg" alt="The course" width="720" height="338" loading="lazy" decoding="async"></a><figcaption>The course</figcaption></figure>
-      </div>
-      <h4 class="shown">What it does</h4>
-      <ul class="list cols">
-        <li>Jumps, lava, moving platforms, spinner, fading tiles</li>
-        <li>Checkpoints count only in order</li>
-        <li>Timer measured on the server, too-fast runs rejected</li>
-        <li>Personal best and top-10 leaderboard</li>
-        <li>R to restart a run</li>
-      </ul>
-    </div>
-    <!-- PORTFOLIO-PACKS:END -->
-  </section>
-<!-- SCRIPTING-EXAMPLES:END -->
-    <div class="spec">
-      <div><h3>Includes</h3><ul class="list">
-        <li>Currencies, shops, upgrades, rebirth, quests, daily rewards</li>
-        <li>Player data saving with ProfileStore</li>
-        <li>Game passes, developer products and purchase handling</li>
-        <li>Survival stats, tools, timed events, leaderboards</li>
-        <li>Rate-limited remotes and server-side checks</li>
-      </ul></div>
-      <div><h3>You get</h3><ul class="list">
-        <li>Model file or source code, ready to drop in</li>
-        <li>Setup notes</li>
-        <li>A config file for tuning numbers</li>
-        <li>A clip of it working</li>
-      </ul></div>
-      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Tell me what you need, from one feature to a full system, and I'll give you a fixed price before I start.</span></div></div>
-    </div>
-    <h2 class="faqh">Common questions</h2>
-    <div class="faq">
-      <details><summary>Will saving work in my game?</summary><p>Yes, using ProfileStore. Real saving only runs in a published game with API access turned on, so the final saving test happens in your game. I'll give you a short checklist for it.</p></details>
-      <details><summary>Can you add to my existing scripts?</summary><p>Yes. Send me the place file or scripts and I'll build on what you have, keeping your structure.</p></details>
-      <details><summary>Can you set up game passes and developer products?</summary><p>Yes. You create the passes or products on Roblox and send me the IDs, and I write and test the purchase code.</p></details>
-      <details><summary>Do you make combat systems?</summary><p>Simple combat (tools, damage, hit checks), yes. For advanced fighting-game combat, ask me first with details.</p></details>
-    </div>
-    <div class="cta"><p>Need a system built?</p><a class="btn acc" href="#ask">Ask about scripting</a></div>
-  </div>
-</section>
-
-<!-- ================= UI ================= -->
-<section class="page" id="p-ui">
-  <div class="wrap">
-    <div class="svc-head">
-      <span class="eyebrow">Game UI</span>
-      <h1>Menus and HUDs that work on every screen.</h1>
-      <p class="lead">Clean, readable game UI, built and wired to your systems, with layouts checked for PC and phone.</p>
-    </div>
-  <!-- UI-EXAMPLES:START -->
-  <section class="packs" aria-labelledby="uiExH">
-    <h2 id="uiExH">Examples</h2>
-    <p class="lead">Recordings from Studio play-tests. Open a folder to watch.</p>
-    <div class="folders">
-      <a class="folder" href="#ui/shop">
-        <span class="fimg"><img src="ui/shop/poster-sm.jpg" alt="" width="720" height="392" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 1</span><span class="fname">Shop UI</span>
-        <span class="fstat">Video, 0 min 30 s</span>
-      </a>
-      <a class="folder" href="#ui/rpg">
-        <span class="fimg"><img src="ui/rpg/poster-sm.jpg" alt="" width="720" height="392" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 2</span><span class="fname">RPG Character Menu</span>
-        <span class="fstat">Video, 0 min 54 s</span>
-      </a>
-      <a class="folder" href="#ui/loadout">
-        <span class="fimg"><img src="ui/loadout/poster-sm.jpg" alt="" width="720" height="392" loading="lazy" decoding="async"></span>
-        <span class="fnum">Folder 3</span><span class="fname">Shooter Loadout</span>
-        <span class="fstat">Video, 1 min 14 s</span>
-      </a>
-    </div>
-    <div class="pack" data-pack="shop" hidden>
-      <a class="back" href="#ui">← All examples</a>
-      <h3 class="pname"><span>Folder 1</span>Shop UI</h3>
-      <p class="pmeta">A cartoon-style game shop, recorded in a Studio play-test. Built fully in code, with 3D item previews made from parts.</p>
-      <video class="clip" controls preload="metadata" playsinline poster="ui/shop/poster.jpg" width="1280" height="698">
-        <source src="ui/shop/shop-ui.mp4" type="video/mp4">
-        <a href="ui/shop/shop-ui.mp4">Download the video (MP4)</a>
-      </video>
-      <h4 class="shown">Shown in the clip</h4>
-      <ul class="list cols">
-        <li>Shop button and open animation with background blur</li>
-        <li>Category tabs: swords, pets, trails, boosts</li>
-        <li>Spinning 3D previews of every item</li>
-        <li>Limited-time offer with countdown and discount</li>
-        <li>Confirm popup before buying</li>
-        <li>Coins and gems counting up and down</li>
-        <li>Owned and equipped states on each card</li>
-        <li>Purchases checked by the server</li>
-      </ul>
-    </div>
-    <div class="pack" data-pack="rpg" hidden>
-      <a class="back" href="#ui">← All examples</a>
-      <h3 class="pname"><span>Folder 2</span>RPG Character Menu</h3>
-      <p class="pmeta">A dark-fantasy character menu, recorded in a Studio play-test. Built fully in code, with a live 3D copy of the player's avatar wearing the equipped gear.</p>
-      <video class="clip" controls preload="metadata" playsinline poster="ui/rpg/poster.jpg" width="1280" height="698">
-        <source src="ui/rpg/rpg-character-menu.mp4" type="video/mp4">
-        <a href="ui/rpg/rpg-character-menu.mp4">Download the video (MP4)</a>
-      </video>
-      <h4 class="shown">Shown in the clip</h4>
-      <ul class="list cols">
-        <li>HUD with portrait, health, mana and XP bars</li>
-        <li>Level-up banner with points to spend</li>
-        <li>Equipment slots around a rotatable 3D avatar</li>
-        <li>Attribute points with a live stat preview</li>
-        <li>Backpack with item tooltips that compare gear</li>
-        <li>Level-locked items and sort by rarity</li>
-        <li>Skill tree with three branches and ultimates</li>
-        <li>Every change checked by the server</li>
-      </ul>
-    </div>
-    <div class="pack" data-pack="loadout" hidden>
-      <a class="back" href="#ui">← All examples</a>
-      <h3 class="pname"><span>Folder 3</span>Shooter Loadout</h3>
-      <p class="pmeta">A tactical shooter loadout screen and combat HUD, recorded in a Studio play-test. Built fully in code, with 3D weapon models made from parts.</p>
-      <video class="clip" controls preload="metadata" playsinline poster="ui/loadout/poster.jpg" width="1280" height="698">
-        <source src="ui/loadout/shooter-loadout.mp4" type="video/mp4">
-        <a href="ui/loadout/shooter-loadout.mp4">Download the video (MP4)</a>
-      </video>
-      <h4 class="shown">Shown in the clip</h4>
-      <ul class="list cols">
-        <li>Loadout slots with 3D weapon previews</li>
-        <li>Stat bars that show gains and losses</li>
-        <li>Attachments that appear on the model</li>
-        <li>Camos, level locks and an equip button</li>
-        <li>Ammo counter, reload bar and crosshair</li>
-        <li>Hit markers and floating damage numbers</li>
-        <li>Kill feed with headshots</li>
-        <li>Unlocks, fire rate, ammo and hits checked by the server</li>
-      </ul>
-    </div>
-  </section>
-  <!-- UI-EXAMPLES:END -->
-    <div class="spec">
-      <div><h3>Includes</h3><ul class="list">
-        <li>Shops, inventories, HUD bars, menus, settings</li>
-        <li>Notifications, toasts and popups</li>
-        <li>Layouts for PC, phone and console</li>
-        <li>Connected to your game's data, not just a mock-up</li>
-      </ul></div>
-      <div><h3>Not included</h3><ul class="list no">
-        <li>Hand-drawn icons or illustrated art. Send me yours, or I'll use clean shapes</li>
-      </ul></div>
-      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Tell me which screens you need, from one menu to a full UI set, and I'll give you a fixed price before I start.</span></div></div>
-    </div>
-    <h2 class="faqh">Common questions</h2>
-    <div class="faq">
-      <details><summary>Can you match my game's style?</summary><p>Send me screenshots or references and I'll match the colours, fonts and shapes. Bring your own icons for a custom look.</p></details>
-      <details><summary>Does it work on mobile?</summary><p>Yes, I lay out every screen for phone as well as PC. Final tap-testing on a real phone is done by you or your testers.</p></details>
-      <details><summary>Can you make just the UI, without scripts?</summary><p>Yes. I can deliver the ScreenGui on its own, or wired to your systems.</p></details>
-    </div>
-    <div class="cta"><p>Need UI for your game?</p><a class="btn acc" href="#ask">Ask about UI</a></div>
   </div>
 </section>
 
@@ -1409,6 +1080,44 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   </div>
 </section>
 
+<!-- ================= ANIMATIONS ================= -->
+<section class="page" id="p-animations">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="eyebrow">Animations</span>
+      <h1>Character animations for your game.</h1>
+      <p class="lead">Idles, walks, runs, attacks and emotes for Roblox characters, made to loop and blend cleanly in game.</p>
+    </div>
+    <div class="spec">
+      <div><h3>Includes</h3><ul class="list">
+        <li>Idle, walk and run cycles</li>
+        <li>Attacks, combos, hits and reactions</li>
+        <li>Emotes and dances</li>
+        <li>Moves for cutscenes and trailers</li>
+        <li>R6 and R15 characters</li>
+      </ul></div>
+      <div><h3>You get</h3><ul class="list">
+        <li>The animation as a file you upload to your own group or account</li>
+        <li>A preview video</li>
+        <li>Notes on looping, priority and any events in the animation</li>
+      </ul></div>
+      <div><h3>Not included</h3><ul class="list no">
+        <li>Rigging new custom characters (ask first)</li>
+        <li>Video editing for trailers</li>
+      </ul></div>
+      <div><h3>Price</h3><div class="quote"><b>Quoted per job</b><span>Tell me which animations you need and for which rig, and I'll give you a fixed price before I start.</span></div></div>
+    </div>
+    <h2 class="faqh">Common questions</h2>
+    <div class="faq">
+      <details><summary>Why do I upload the animation myself?</summary><p>Roblox only plays an animation in games owned by the same account or group that uploaded it. You get the file, upload it to your group, and use your own animation ID.</p></details>
+      <details><summary>R6 or R15?</summary><p>Both. Tell me which one your game uses, or send your custom rig if it has one.</p></details>
+      <details><summary>Can you match the style of my game?</summary><p>Send me clips or references and I'll match the timing and feel, from snappy and cartoony to heavier and slower.</p></details>
+      <details><summary>How do I see it before paying?</summary><p>You get a preview video first. The animation files come after payment.</p></details>
+    </div>
+    <div class="cta"><p>Need animations for your game?</p><a class="btn acc" href="#ask">Ask about animations</a></div>
+  </div>
+</section>
+
 <!-- ================= ASK ================= -->
 <section class="page" id="p-ask">
   <div class="wrap">
@@ -1427,7 +1136,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
           <details><summary>How long does it take?</summary><p>Most jobs are delivered within a week. You'll get a date before I start.</p></details>
           <details><summary>Can I ask for changes?</summary><p>Yes. Changes within the agreed scope are included before you pay. New things outside it are quoted separately.</p></details>
           <details><summary>Do you work for revenue share?</summary><p>No, paid work only.</p></details>
-          <details><summary>What do I get at the end?</summary><p>Whatever we agree: a model file, the source scripts, or a place file, plus setup notes.</p></details>
+          <details><summary>What do I get at the end?</summary><p>Whatever we agree: model files, animation files or a place file, plus setup notes.</p></details>
         </div>
       </div>
       <div class="panel">
@@ -1446,7 +1155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 </main>
 
-<footer><div class="wrap"><span>© 2026 Shimmy, shimmy.my</span><span>Roblox scripting, UI, maps and models</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Shimmy, shimmy.my</span><span>Roblox maps, models and animations</span></div></footer>
 
 <dialog class="lb" id="lb" aria-label="Image viewer"><img id="lbImg" alt=""><div class="lb-bar"><p id="lbCap"></p><button type="button" id="lbClose">Close</button></div></dialog>
 <script>
@@ -1462,7 +1171,7 @@ const SITE = {
   const $ = id => document.getElementById(id);
 
   /* tabs */
-  const TABS = ['home','scripting','ui','maps','models','ask'];
+  const TABS = ['home','maps','models','animations','ask'];
   let lastTab = '';
   function show(){
     const [id, sub] = (location.hash || '#home').slice(1).split('/');
